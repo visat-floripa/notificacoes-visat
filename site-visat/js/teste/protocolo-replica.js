@@ -27,7 +27,7 @@
         <h2 id="protocolo-titulo" tabindex="-1">Revisar notificação</h2>
         <p class="protocolo-tipo"></p>
         <section class="protocolo-respostas" aria-label="Dados da ficha para conferência"></section>
-        <p>A ficha completa em PDF será enviada à VISAT (saudetrab.sms.pmf@gmail.com).</p>
+        <p>A ficha completa em PDF será enviada à VISAT (saudetrab.sms.pmf@floripa.sc.gov.br).</p>
         <fieldset><legend>Recebimento do protocolo</legend>
           <label>E-mail do profissional ou da unidade notificadora<input name="email" required maxlength="254" type="email" autocomplete="off" spellcheck="false"></label>
         </fieldset>

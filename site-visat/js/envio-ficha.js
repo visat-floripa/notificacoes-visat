@@ -12,7 +12,7 @@
 
   // Canal antigo de envio desativado em 07/12/2026: o endereço e a chave saíram do código
   // distribuído. O envio oficial passa pelo serviço de protocolo (docs/protocolo-implantacao.md).
-  const DESTINO_EXIBIDO = 'saudetrab.sms.pmf@gmail.com';
+  const DESTINO_EXIBIDO = 'saudetrab.sms.pmf@floripa.sc.gov.br';
   const PREFIXO_ASSUNTO = '[TESTE VISAT]';
 
   function codificarBase64(bytes) {
