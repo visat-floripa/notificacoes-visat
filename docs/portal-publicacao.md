@@ -12,21 +12,30 @@ Quando esse marco ocorrer, a titularidade ou administração do Google Sites, da
 
 ## Atualização automática dos endereços
 
-O trabalho é feito somente em tuanypereira02-tech/notificacoes-visat. Nenhum passo manual é necessário nas demais contas.
+O repositório visat-floripa/notificacoes-visat é a fonte única do portal desde 15/12/2026. O repositório tuanypereira02-tech/notificacoes-visat foi preservado como histórico e não é mais sincronizado.
 
-| Alteração em | Atualiza sozinho | Prazo |
+| Alteração em | Atualiza sozinho | Rotina |
 | --- | --- | --- |
-| branch previa | Réplica no Posit Connect | cerca de 2 minutos |
-| branch main | Páginas incorporadas no Google Sites | até cerca de 10 minutos |
-| branch main | Notifica Floripa em visat-floripa.github.io | conferência programada a cada 15 minutos, sujeita a atraso do GitHub |
+| branch previa | Réplica no Posit Connect | .github/workflows/replica-connect.yml |
+| branch main | Páginas incorporadas no Google Sites e Notifica Floripa, em visat-floripa.github.io | .github/workflows/publicar-endereco.yml |
 
-A rotina do Notifica Floripa está em .github/workflows/publicar-endereco.yml e roda na conta visat-floripa.
-Para publicar na hora: github.com/visat-floripa/notificacoes-visat › Actions › Endereço visat-floripa › Run workflow.
-Só é preciso usar Sync fork nessa conta se o próprio arquivo da rotina for alterado.
+Toda alteração entra primeiro na previa. Após autorização, a previa é integrada à main.
+Para publicar na hora: github.com/visat-floripa/notificacoes-visat › Actions › rotina correspondente › Run workflow.
+A rotina da réplica depende dos segredos RSCONNECT_CLIENT_ID e RSCONNECT_CLIENT_SECRET cadastrados neste repositório.
+
+## Destino das fichas
+
+| Endereço aberto | Serviço de protocolos | E-mail de destino |
+| --- | --- | --- |
+| visat-floripa.github.io (oficial) | Institucional | saudetrab.sms.pmf@floripa.sc.gov.br |
+| Réplica do Posit Connect e computador local | Homologação | saudetrab.sms.pmf@gmail.com |
+
+A escolha está em site-visat/v2/config.js e depende do endereço aberto, não da branch. Integrar a previa à main não leva o destino de testes ao portal oficial.
+A planilha de homologação deve usar numeração própria (propriedade VISAT_SEQUENCIA_AAAA a partir de 900000), para não repetir protocolos oficiais.
 
 ## Fonte editável
 
-O repositório tuanypereira02-tech/notificacoes-visat, branch main, reúne as fontes:
+O repositório visat-floripa/notificacoes-visat, branch main, reúne as fontes:
 
 - portal/conteudo/: páginas do portal. A mesma página atende ao Sites e à réplica.
 - portal/assets/: estilos e navegação compartilhados.
@@ -50,7 +59,7 @@ Preservar a publicação existente do repositório inteiro. Não trocar a raiz d
 Pages para portal/, pois site-visat/ e os outros endereços existentes precisam
 continuar disponíveis.
 
-Base: https://tuanypereira02-tech.github.io/notificacoes-visat/portal/
+Base: https://visat-floripa.github.io/notificacoes-visat/portal/
 
 ### Google Sites
 
@@ -91,7 +100,7 @@ Configuração pretendida do item de réplica:
 | Campo | Valor |
 | --- | --- |
 | Framework | Static Document / Static Files |
-| Repository | tuanypereira02-tech/notificacoes-visat |
+| Repository | visat-floripa/notificacoes-visat |
 | Branch | main |
 | Primary file | portal/index.html |
 | Automatically publish on push | Ativado |
@@ -163,7 +172,7 @@ Em seguida, executar as verificações:
 As implantações são independentes; não há garantia de atualização no mesmo
 segundo. Conferir o campo versao em:
 
-- Pages: https://tuanypereira02-tech.github.io/notificacoes-visat/portal/versao.json
+- Pages: https://visat-floripa.github.io/notificacoes-visat/portal/versao.json
 - Connect: endereço da réplica seguido de /versao.json.
 
 Valores iguais indicam o mesmo conjunto preparado. Também conferir conclusão
