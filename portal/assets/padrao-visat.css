@@ -1,5 +1,5 @@
 @layer ajuste-visat, cartoes-visat;
-@import url("../fichas/assets/identidade-portal.css?v=20261216-visual11");
+@import url("../fichas/assets/identidade-portal.css?v=20261216-visual12");
 
 /* Padrão visual VISAT, 27/11/2026 */
 html,body{background:#FFFFFF!important;font-family:Roboto,Arial,sans-serif!important;color:#283747}body{margin:0!important;font-size:16px;line-height:1.55}.replica-conteudo{box-sizing:border-box!important;width:min(100%,76rem)!important;max-width:100%!important;margin:0 auto!important;padding:22px clamp(14px,2.35vw,32px) 26px!important;min-width:0}.replica-conteudo :is(.portal,.stage,.review,.vp-conteudo){width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.replica-conteudo main{max-width:100%!important;width:100%!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:transparent!important}.replica-conteudo main h1,main#principal h1{font:700 22px/1.3 Roboto,Arial,sans-serif!important;text-align:left!important;text-transform:uppercase!important;letter-spacing:.2px!important;color:#0A1F5C!important;margin:0 0 16px!important}.replica-conteudo main h1::after{display:none!important}.replica-conteudo main h2{font:700 18px/1.35 Roboto,Arial,sans-serif!important;color:#0A1F5C!important;text-align:left!important}.replica-conteudo main h3{font:700 16px/1.35 Roboto,Arial,sans-serif!important;color:#0A1F5C!important}.replica-conteudo main :is(p,li){font-size:16px;line-height:1.55}.replica-conteudo main>header{margin:0 0 18px!important;text-align:left!important}.replica-conteudo .hero{background:none!important;min-height:0!important;padding:0 0 16px!important;margin:0 0 18px!important;border:0!important;border-bottom:1px solid #CFE3F0!important}.replica-conteudo .hero p{color:#505B65!important}.replica-conteudo .cards{gap:14px!important}.replica-conteudo .cards a.card{background:#fff!important;border:1px solid #DADFE2!important;border-top:3px solid #0079B8!important;border-radius:10px!important;box-shadow:none!important;padding:18px!important}.replica-conteudo .cards a.card h3{margin:12px 0 6px!important}.replica-conteudo .cards a.card .icon{background:#E6F6FD!important;color:#0079B8!important}.replica-conteudo .cards a.card p{color:#505B65!important}.replica-conteudo :is(img,video){max-width:100%;height:auto}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #0079B8;outline-offset:3px}header.visat-top-logos{box-sizing:border-box!important;width:calc(min(100%,76rem) - 2 * clamp(14px,2.35vw,32px))!important;max-width:100%!important;margin:16px auto 0!important;padding:16px 24px!important;background:#fff!important;border:0!important;border-bottom:3px solid #0079B8!important;border-radius:12px 12px 0 0!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important}header.visat-top-logos img{max-width:100%;object-fit:contain}header.visat-top-logos .brand-pmf img{height:52px!important;width:auto!important}header.visat-top-logos .brand-visat img{height:62px!important;width:auto!important}@media(max-width:600px){.replica-conteudo{padding:18px 14px 20px!important}header.visat-top-logos{padding:12px 14px!important}header.visat-top-logos .brand-pmf img{height:auto!important;width:min(42vw,170px)!important}header.visat-top-logos .brand-visat img{height:auto!important;width:min(34vw,140px)!important}.replica-conteudo main h1{font-size:22px!important}}@media(prefers-reduced-motion:reduce){.replica-conteudo *{transition:none!important;scroll-behavior:auto!important}}
@@ -386,4 +386,84 @@ html[data-modo="oficial"]:has(#pack-mb) .visat-pesquisa form {
     :is(html,#z#z#z#z#z#z#z).visat-inicio body main .atalho-inicial:nth-child(1) {background-image:linear-gradient(100deg,rgb(10 31 92/.95),rgb(0 62 88/.9) 55%,rgb(0 88 96/.8)),url("inicio-destaque-epi.webp")!important}
     :is(html,#z#z#z#z#z#z#z).visat-inicio body main .atalho-inicial:nth-child(2) {background-image:linear-gradient(100deg,rgb(10 31 92/.95),rgb(0 62 88/.88) 55%,rgb(0 88 96/.76)),url("rodape-ponte.webp")!important}
   }
+}
+
+/* ===== Fotos por assunto, 16/12/2026. São decorativas: o texto continua na página. ===== */
+@layer ajuste-visat {
+  :is(html,#z#z#z#z#z#z#z#z).visat-inicio body main .atalho-inicial:nth-child(1) {--foto:url("fotos/inicio-notifica.webp");--pos:center 78%}
+  :is(html,#z#z#z#z#z#z#z#z).visat-inicio body main .atalho-inicial:nth-child(2) {--foto:url("fotos/inicio-denuncias.webp");--pos:center 60%}
+  :is(html,#z#z#z#z#z#z#z#z).visat-inicio body main .atalho-inicial:nth-child(3) {--foto:url("fotos/inicio-acidente.webp");--pos:center 70%}
+  :is(html,#z#z#z#z#z#z#z#z).visat-inicio body main .atalho-inicial:nth-child(4) {--foto:url("fotos/inicio-doencas.webp");--pos:center 30%}
+  :is(html,#z#z#z#z#z#z#z#z).visat-inicio body main .atalho-inicial:nth-child(5) {--foto:url("fotos/inicio-materiais.webp");--pos:center 80%}
+  :is(html,#z#z#z#z#z#z#z#z).visat-inicio body main .atalho-inicial:nth-child(6) {--foto:url("fotos/inicio-dados.webp");--pos:center 55%}
+  :is(html,#z#z#z#z#z#z#z#z) body main .riscos-cartoes > details:nth-of-type(1) {--foto:url("fotos/risco-fisico.webp");--pos:center 45%}
+  :is(html,#z#z#z#z#z#z#z#z) body main .riscos-cartoes > details:nth-of-type(2) {--foto:url("fotos/risco-quimico.webp");--pos:center 45%}
+  :is(html,#z#z#z#z#z#z#z#z) body main .riscos-cartoes > details:nth-of-type(3) {--foto:url("fotos/risco-biologico.webp");--pos:center 45%}
+  :is(html,#z#z#z#z#z#z#z#z) body main .riscos-cartoes > details:nth-of-type(4) {--foto:url("fotos/risco-acidente.webp");--pos:center 45%}
+  :is(html,#z#z#z#z#z#z#z#z) body main .riscos-cartoes > details:nth-of-type(5) {--foto:url("fotos/risco-ergonomico.webp");--pos:center 35%}
+  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(1) {--foto:url("fotos/cancer.webp")}
+  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(2) {--foto:url("fotos/dermatose.webp")}
+  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(3) {--foto:url("fotos/voz.webp")}
+  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(4) {--foto:url("fotos/risco-quimico.webp")}
+  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(5) {--foto:url("fotos/ler-dort.webp")}
+  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(6) {--foto:url("fotos/pair.webp")}
+  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(7) {--foto:url("fotos/pneumoconiose.webp")}
+  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(8) {--foto:url("fotos/mental.webp")}
+  /* Início e Inspeções: foto inteira com faixa transparente, do azul-marinho ao azul-esverdeado. */
+  :is(html,#z#z#z#z#z#z#z#z).visat-inicio body main a.atalho-inicial.atalho-inicial, :is(html,#z#z#z#z#z#z#z#z) body main .riscos-cartoes summary.cartao-visat.cartao-visat {
+    display:grid!important;grid-template-columns:minmax(0,1fr) 26px!important;grid-template-rows:minmax(64px,1fr) auto auto!important;
+    gap:0 8px!important;padding:0!important;min-height:176px!important;overflow:hidden!important;border:0!important;border-radius:12px!important;
+    background:#0A3A52 var(--foto) var(--pos)/cover no-repeat!important;color:#fff!important
+  }
+  :is(html,#z#z#z#z#z#z#z#z).visat-inicio body main a.atalho-inicial.atalho-inicial::before, :is(html,#z#z#z#z#z#z#z#z) body main .riscos-cartoes summary.cartao-visat.cartao-visat::before {
+    content:""!important;display:block!important;position:static!important;grid-area:2 / 1 / 4 / 3;align-self:stretch;width:auto!important;height:auto!important;
+    background:linear-gradient(100deg,rgb(10 31 92/.88),rgb(0 62 88/.84) 60%,rgb(0 84 94/.78))
+  }
+  :is(html,#z#z#z#z#z#z#z#z).visat-inicio body main a.atalho-inicial.atalho-inicial > .icone-atalho, :is(html,#z#z#z#z#z#z#z#z) body main .riscos-cartoes summary.cartao-visat > .icone-atalho {display:none!important}
+  :is(html,#z#z#z#z#z#z#z#z).visat-inicio body main a.atalho-inicial.atalho-inicial > h3, :is(html,#z#z#z#z#z#z#z#z) body main .riscos-cartoes summary.cartao-visat > strong {
+    grid-area:2 / 1!important;padding:11px 0 0 15px!important;margin:0!important;font-size:17px!important;color:#fff!important;z-index:1
+  }
+  :is(html,#z#z#z#z#z#z#z#z).visat-inicio body main a.atalho-inicial.atalho-inicial > p, :is(html,#z#z#z#z#z#z#z#z) body main .riscos-cartoes summary.cartao-visat > small {
+    grid-area:3 / 1 / 4 / 3!important;padding:2px 15px 12px!important;margin:0!important;font-size:14px!important;line-height:19px!important;color:#fff!important;z-index:1
+  }
+  :is(html,#z#z#z#z#z#z#z#z).visat-inicio body main a.atalho-inicial.atalho-inicial::after, :is(html,#z#z#z#z#z#z#z#z) body main .riscos-cartoes summary.cartao-visat.cartao-visat::after {
+    content:""!important;display:block!important;position:static!important;grid-area:2 / 2!important;align-self:end!important;justify-self:start!important;width:9px!important;height:9px!important;
+    margin:0 0 6px!important;border:solid #fff!important;border-width:0 2px 2px 0!important;background:none!important;transform:rotate(-45deg)!important;z-index:1
+  }
+  :is(html,#z#z#z#z#z#z#z#z) body main .riscos-cartoes > details[open] summary.cartao-visat.cartao-visat::after {transform:rotate(45deg)!important}
+  :is(html,#z#z#z#z#z#z#z#z).visat-inicio body main a.atalho-inicial.atalho-inicial:is(:hover,:focus-visible,:active) {box-shadow:0 0 0 3px #00A3AD!important}
+  :is(html,#z#z#z#z#z#z#z#z) body main .riscos-cartoes > details {border:0!important}
+  :is(html,#z#z#z#z#z#z#z#z) body main .riscos-cartoes > details[open] {border:1px solid #0079B8!important}
+  :is(html,#z#z#z#z#z#z#z#z) body main .riscos-cartoes > details[open] > summary.cartao-visat.cartao-visat {border-radius:11px 11px 0 0!important}
+  :is(html,#z#z#z#z#z#z#z#z) body main .riscos-cartoes .desc {padding-top:14px!important}
+  @media(min-width:921px) {
+    :is(html,#z#z#z#z#z#z#z#z).visat-inicio body main .atalho-inicial:nth-child(n+3) > p {min-height:50px}
+  }
+
+  /* Doenças: miniatura na lista; ao abrir, a foto aparece ao lado do texto. */
+  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details > summary > .ag-ic {width:46px!important;height:46px!important;border-radius:9px!important;background:var(--foto) center/cover no-repeat!important}
+  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details > summary > .ag-ic svg {display:none!important}
+  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details > summary {padding-block:8px!important}
+  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details > .content::after {content:"";display:block;clear:both}
+  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details[open] > summary > .ag-ic {opacity:0;width:0!important;margin-inline-end:-14px!important}
+  @media(min-width:641px) {
+    :is(html,#z#z#z#z#z#z#z#z) body main .groups > details > .content::before {content:"";float:right;width:210px;height:140px;margin:2px 0 8px 22px;border-radius:10px;background:var(--foto) center/cover no-repeat}
+  }
+  @media(max-width:640px) {
+    :is(html,#z#z#z#z#z#z#z#z) body main .groups > details > .content::before {content:"";display:block;height:130px;margin:0 0 12px;border-radius:10px;background:var(--foto) center/cover no-repeat}
+  }
+
+  /* Acidente de trabalho e Denúncias: uma foto lateral, que se dissolve no branco. */
+  @media(min-width:800px) {
+    :is(html,#z#z#z#z#z#z#z#z) body main .conceito-card {padding-right:270px!important;background:linear-gradient(90deg,#fff 25%,transparent) right/250px 100% no-repeat,url("fotos/acidente.webp") right 60%/250px auto no-repeat,#fff!important}
+    :is(html,#z#z#z#z#z#z#z#z).denuncias-modelo body main .guide > section {background:linear-gradient(90deg,#fff 10%,transparent 75%) right/300px 100% no-repeat,url("fotos/inicio-denuncias.webp") right 55%/300px auto no-repeat,#fff!important}
+  }
+}
+
+@layer ajuste-visat {
+  :is(html,#z#z#z#z#z#z#z#z#z) body main .riscos-cartoes summary.cartao-visat.cartao-visat {min-height:230px!important}
+  :is(html,#z#z#z#z#z#z#z#z#z) body main .riscos-cartoes > details:nth-of-type(1) {--pos:center 82%}
+  :is(html,#z#z#z#z#z#z#z#z#z) body main .riscos-cartoes > details:nth-of-type(2) {--pos:center 88%}
+  :is(html,#z#z#z#z#z#z#z#z#z) body main .riscos-cartoes > details:nth-of-type(n+4) {--pos:center 42%}
+  :is(html,#z#z#z#z#z#z#z#z#z) body main .riscos-cartoes summary.cartao-visat :is(strong,small), :is(html,#z#z#z#z#z#z#z#z#z).visat-inicio body main .atalho-inicial :is(h3,p) {text-align:left!important}
 }
