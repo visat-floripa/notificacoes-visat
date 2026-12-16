@@ -10,13 +10,14 @@
   const normas = Array.from(lista.querySelectorAll('li'), linha => ({
     linha,
     numero: Number(linha.querySelector('.legislacao-nrs-numero').textContent.slice(3)),
-    texto: normalizar(linha.textContent)
+    // O nome completo (title) também entra na busca quando a descrição do cartão é resumida.
+    texto: normalizar(linha.textContent + ' ' + linha.querySelector('a').title)
   }));
 
   for (const { linha } of normas) {
     const link = linha.querySelector('a');
     const nome = link.querySelector('span:nth-child(2)');
-    link.title = nome.textContent.trim();
+    if (!link.title) link.title = nome.textContent.trim();
   }
 
   const grupos = Array.from(lista.querySelectorAll('.nrs-grupo'));

@@ -1176,3 +1176,27 @@ html[data-modo="oficial"]:has(#pack-mb) .visat-pesquisa form {
     :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z).denuncias-modelo body main section.vx.card > .vx-passo:nth-of-type(n+2) {border-top:1px solid #E5EAF0!important}
   }
 }
+
+/* ===== Legislação: faixas claras e cartões brancos, com descrição em até duas linhas. ===== */
+@layer ajuste-visat {
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main #legislacao-nrs-lista .nrs-grupo > h3 {background:linear-gradient(100deg,#E6EFF5,#E1F1F0)!important;color:#0A1F5C!important;border-bottom:1px solid #C9D8E2!important}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main #legislacao-nrs-lista .nrs-grupo > ul {gap:8px!important;padding:12px 10px!important}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main #legislacao-nrs-lista .nrs-grupo a.cartao-visat {background:#fff!important;grid-template-columns:58px minmax(0,1fr)!important}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main #legislacao-nrs-lista .nrs-grupo a.cartao-visat > span:nth-child(2) {padding:8px 8px 8px 10px!important}
+  @media(min-width:561px) and (max-width:1080px) {:is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main #legislacao-nrs-lista .nrs-grupo > ul {grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+}
+
+/* ===== Materiais de apoio: cada cartão abre e fecha pela foto ou pela faixa do título. ===== */
+@layer ajuste-visat {
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .materiais-cartoes {align-items:start!important}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .materiais-cartoes > details.material-abre:has(> .cartao-foto) {display:block!important}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .materiais-cartoes > details.material-abre > summary.cartao-foto {display:block!important;padding:0!important;border:0!important;list-style:none!important;cursor:pointer!important;pointer-events:auto!important}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .materiais-cartoes > details.material-abre > summary.cartao-foto::-webkit-details-marker {display:none!important}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .materiais-cartoes > details.material-abre > summary.cartao-foto::before {content:none!important}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .materiais-cartoes > details.material-abre > summary.cartao-foto > h3 {padding-right:42px!important}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .materiais-cartoes > details.material-abre > summary.cartao-foto::after {content:""!important;display:block!important;position:absolute!important;z-index:1!important;right:18px!important;bottom:27px!important;left:auto!important;top:auto!important;width:8px!important;height:8px!important;margin:0!important;padding:0!important;border:solid #fff!important;border-width:0 2px 2px 0!important;background:none!important;transform:rotate(45deg)!important}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .materiais-cartoes > details.material-abre[open] > summary.cartao-foto::after {bottom:22px!important;transform:rotate(225deg)!important}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .materiais-cartoes > details.material-abre:is(:hover,:focus-within) {border-color:#00A3AD!important;box-shadow:0 0 0 2px #00A3AD!important}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .materiais-cartoes > details.material-abre > summary.cartao-foto:focus-visible {outline:3px solid #fff!important;outline-offset:-6px!important}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .materiais-cartoes > details.material-abre > p.acoes-visat {padding-top:0!important}
+}
