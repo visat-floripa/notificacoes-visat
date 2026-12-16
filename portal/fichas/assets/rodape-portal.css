@@ -3,16 +3,16 @@
 footer{position:relative;overflow:hidden;background:var(--visat-fundo-barras,#0A1F5C)}
 .filete{display:none}
 .ponte{position:absolute;top:0;right:0;bottom:0;width:62%;height:100%;object-fit:cover;object-position:right center;opacity:.28;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%)}
-.rodape-conteudo{position:relative;width:min(100%,1200px);margin:0 auto;padding:34px clamp(16px,2.4vw,32px) 30px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.3fr) minmax(0,1fr);gap:24px clamp(24px,4vw,48px);align-items:first baseline}
+.rodape-conteudo{position:relative;width:min(100%,1200px);margin:0 auto;padding:12px clamp(16px,2.4vw,32px) 10px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.3fr) minmax(0,1fr);gap:24px clamp(24px,4vw,48px);align-items:first baseline}
 .rodape-conteudo>*{min-width:0;overflow-wrap:break-word}
 .identificacao strong{display:block;margin:0 0 8px;font:750 19px/1.3 "Montserrat VISAT",Arial,sans-serif}
 .identificacao p{margin:0;color:#d7e2ee;font-size:14px}
-.marcas-rodape{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.marcas-rodape{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}
 .marca-pmf{display:inline-flex;align-items:center;gap:7px}
-.marca-pmf img:first-child{height:49px;width:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
-.marca-pmf img:last-child{height:32px;width:auto}
-.divisor{width:1px;height:42px;background:rgba(255,255,255,.35)}
-.marca-visat{height:38px;width:auto}
+.marca-pmf img:first-child{height:38px;width:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.marca-pmf img:last-child{height:26px;width:auto}
+.divisor{width:1px;height:32px;background:rgba(255,255,255,.35)}
+.marca-visat{height:32px;width:auto}
 h2{margin:0 0 12px;color:#F3B36B;font:700 13px/1.3 Roboto,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
 ul{list-style:none;margin:0;padding:0}
 a{display:inline-flex;align-items:center;gap:8px;min-height:36px;max-width:100%;padding-block:4px;color:#fff;font-size:15px;text-decoration:none;overflow-wrap:anywhere}
@@ -31,7 +31,7 @@ details.credito{display:flex;flex-direction:column;align-items:flex-end;max-inli
 .credito:not([open])>span{display:none}
 .credito:not([open]) summary:focus-visible::after{content:attr(data-autoria)}
 @media (hover:hover){.credito:not([open]) summary:hover::after{content:attr(data-autoria)}}
-@media (max-width:860px){.rodape-conteudo{grid-template-columns:minmax(0,1fr);gap:22px}.ponte{width:100%;height:220px;bottom:auto;opacity:.18}.base-conteudo{flex-direction:column}details.credito{align-self:flex-end}}
+@media (max-width:860px){.rodape-conteudo{grid-template-columns:minmax(0,1fr);gap:14px}.ponte{width:100%;height:220px;bottom:auto;opacity:.18}.base-conteudo{flex-direction:column}details.credito{align-self:flex-end}}
 @media print{:host{display:none}}
 /* (i) logo após o texto da faixa; créditos abrem abaixo, alinhados à esquerda */
 .base-conteudo{display:block}
@@ -53,3 +53,12 @@ details.credito{display:inline;max-inline-size:none;text-align:left}
 /* (i) e EQUIPE VISAT um pouco menores */
 .linha-equipe .credito summary>span{width:17px;height:17px;font-size:10.5px;border-width:1.3px}
 .rotulo-equipe{font-size:12px;margin-inline-start:7px}
+
+/* Compactar a faixa institucional, mantendo os alvos de toque no celular. */
+:host footer .rodape-conteudo{padding-block:12px 10px;row-gap:12px}
+:host footer .base-conteudo{padding-block:3px 6px}
+:host footer .marcas-rodape{margin-top:6px}
+:host footer .identificacao strong,:host footer h2{margin-bottom:4px}
+@media (min-width:861px){
+  :host footer .rodape-conteudo a{min-height:28px;padding-block:2px}
+}
