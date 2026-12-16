@@ -178,6 +178,37 @@
     style.textContent = mode === 'oficial'
       ? (menuDaFicha ? '' : '[data-visat-moldura="cabecalho"],') + '[data-visat-navegacao],.so-replica{display:none!important}'
       : '.so-oficial{display:none!important}';
+    // A moldura e o rodapé usam árvores de estilos independentes.
+    if (root.host && root.host.matches('[data-visat-moldura="rodape"]')) {
+      style.textContent += `
+        footer .rodape-conteudo {padding-block:18px 16px;row-gap:14px}
+        footer .base-conteudo {padding-block:7px}
+        footer .identificacao strong, footer nav h2 {margin-bottom:6px}
+        footer .marcas-rodape {margin-top:8px}
+        @media (min-width:861px) {
+          footer nav a {min-height:30px;padding-block:3px}
+          footer .identificacao strong {font-size:17px}
+        }
+      `;
+    }
+    if (root === document && document.documentElement.classList.contains('visat-inicio')) {
+      style.textContent += `
+        @layer cartoes-visat {
+          html.visat-inicio body .visat-pesquisa {
+            box-sizing:border-box!important;width:min(100%,1200px)!important;
+            margin:0 auto!important;padding:12px clamp(16px,2.4vw,32px) 0!important;
+          }
+          html.visat-inicio body .visat-pesquisa form {width:100%!important;max-width:none!important;margin:0!important}
+          html.visat-inicio body .replica-conteudo .apresentacao {margin-block-start:14px!important}
+          html.visat-inicio body .replica-conteudo {padding-block-end:20px!important}
+          @media (min-width:861px) {
+            html.visat-inicio body .visat-pesquisa form :is(input[type=search],button) {
+              min-height:36px!important;height:36px!important;padding-block:5px!important;font-size:14px!important
+            }
+          }
+        }
+      `;
+    }
     (root === document ? (document.head || document.documentElement) : root).appendChild(style);
   }
 
