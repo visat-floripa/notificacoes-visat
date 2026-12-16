@@ -1,7 +1,7 @@
 {
   "formato": 1,
-  "versao": "1861e61e328e46f7",
-  "sha256": "1861e61e328e46f7bd50fb1a18ad6116a3389880625e98208fe5966cf413fd95",
+  "versao": "ce02b843741ff9d7",
+  "sha256": "ce02b843741ff9d78c52b7eb394cad9acea861340240a83e2da7f2a9ce20ab3f",
   "paginas": [
     "index",
     "como-notificar",
@@ -155,7 +155,7 @@
     "fichas/assets/tema-pmf.css": "1376deaebac5f385e741c2cc1c79827a5be6536da83dcdf321cde0a5c309d701",
     "fichas/causas-acidente-dados.js": "f2fb632af808e129acb747cd11187dea67d1bde32bbc283ded193f5e4ce4cbc8",
     "fichas/config.js": "491c4d87ae4b79c47dbd0fb7dfac3f5b840a002d258392fc8bd8008ed9c616df",
-    "fichas/consulta-sites.html": "545a62f74394af834d6d6123f9de821df24e3c8fb86f6c9668144606525e58bd",
+    "fichas/consulta-sites.html": "768b896d62179549703979a0581fbea1b7c54c613ba462251a0e83c3ac362bdf",
     "fichas/data/cbo-ocupacoes.json": "81792ceb3a9c02dd5efcecd1404c97ea8fae73026b09d0084d6c4ac58b974a6f",
     "fichas/data/cid-at.json": "e36403667bae095bd30c10c6f01c02f6866e965fd68d07957ffd6a237d749ab4",
     "fichas/data/cid-dart.json": "671754da911da32f7ff100f574ce7d65a3c8ba0888f2856dfc2e81057808ca50",
