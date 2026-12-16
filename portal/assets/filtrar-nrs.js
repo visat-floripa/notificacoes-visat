@@ -19,8 +19,12 @@
     link.title = nome.textContent.trim();
   }
 
-  campo.addEventListener('input', () => {
-    const consulta = normalizar(campo.value);
+  const grupos = Array.from(lista.querySelectorAll('.nrs-grupo'));
+  const temas = document.querySelector('.nrs-temas');
+  const botoes = Array.from(temas.querySelectorAll('button'));
+
+  // A busca percorre todos os temas; escolher um tema limpa a busca.
+  function mostrar(tema, consulta) {
     const buscaNumerica = consulta.match(/^(?:nr\s*-?\s*)?(\d+)$/);
     let visiveis = 0;
 
@@ -32,11 +36,25 @@
       visiveis += Number(corresponde);
     }
 
+    for (const grupo of grupos) {
+      grupo.hidden = (tema && grupo.id !== tema) || !grupo.querySelector('li:not([hidden])');
+    }
+    for (const botao of botoes) botao.setAttribute('aria-pressed', String(botao.dataset.tema === tema));
+
     lista.hidden = visiveis === 0;
     resultado.textContent = !consulta ? '' : visiveis === 0 ? 'Nenhuma norma encontrada.'
       : visiveis === 1 ? '1 norma encontrada.' : visiveis + ' normas encontradas.';
+  }
+
+  campo.addEventListener('input', () => mostrar('', normalizar(campo.value)));
+  temas.addEventListener('click', evento => {
+    const botao = evento.target.closest('button');
+    if (!botao) return;
+    campo.value = '';
+    mostrar(botao.dataset.tema, '');
   });
 
   lista.hidden = false;
   filtro.hidden = false;
+  temas.hidden = false;
 })();
