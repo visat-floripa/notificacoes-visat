@@ -455,12 +455,10 @@
     }
 
     function navegarTitulo(e, el) {
-      // A grade de riscos usa o eixo horizontal para seleção. Listas usam o vertical.
-      const [abrir, fechar] = el.closest('.riscos-cartoes') ?
-        ['ArrowDown', 'ArrowUp'] : ['ArrowRight', 'ArrowLeft'];
-      if (e.key === abrir || e.key === fechar) {
+      // Nas grades de cartões, ← e → percorrem. Nas listas, → abre e ← fecha.
+      if (!el.closest('.riscos-cartoes,.materiais-cartoes') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
         e.preventDefault();
-        expandir(el.closest('details'), e.key === abrir);
+        expandir(el.closest('details'), e.key === 'ArrowRight');
         return;
       }
       if (e.key === 'Enter' || e.key === ' ') {
@@ -472,10 +470,8 @@
       const i = itens.indexOf(el);
       if (i < 0) return;
       e.preventDefault();
-      const passo = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1;
-      const indice = e.key === 'Home' ? 0 : e.key === 'End' ? itens.length - 1 :
-        (i + passo + itens.length) % itens.length;
-      focar(itens[indice]);
+      const proximo = itens[i + (e.key === 'ArrowRight' ? 1 : -1)];
+      if (proximo) focar(proximo);
     }
 
     // Considera as posições atuais, inclusive quando filtros ou painéis mudam a grade.
@@ -646,6 +642,10 @@
       if (semSetas && /^(Arrow|Home$|End$)/.test(e.key) &&
           (principal.contains(el) || el === document.body || el === document.documentElement)) return;
       if (el.closest('dialog,.pack-lupa-area,[role="dialog"]') || document.querySelector('dialog[open]')) return;
+      // No conteúdo das páginas, ↑, ↓, Home e End sempre rolam. Só o campo e a lista de busca do portal os usam.
+      if (['ArrowDown','ArrowUp','Home','End'].includes(e.key) && !notifica && !ficha &&
+          (principal.contains(el) || el === document.body || el === document.documentElement) &&
+          !el.matches(buscaPortal + ',' + buscaNrs) && !el.closest(resultados)) return;
       if (e.key === 'Escape') {
         if (ficha || notifica || e.repeat || !el.matches(opcoes)) return;
         const painel = principal.contains(el) && el.closest('details[open]');

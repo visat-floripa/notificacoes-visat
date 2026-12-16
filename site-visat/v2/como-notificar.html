@@ -334,14 +334,7 @@ function navegarPerfil(e, indice) {
   switch (e.key) {
     case "ArrowRight": proximo = (indice + 1) % perfis.length; break;
     case "ArrowLeft": proximo = (indice + perfis.length - 1) % perfis.length; break;
-    case "ArrowDown":
-      e.preventDefault();
-      clearTimeout(esperaDestino);
-      if (!e.repeat) focarAgravo(selecionado || itens[0]);
-      return;
-    case "Home": proximo = 0; break;
-    case "End": proximo = perfis.length - 1; break;
-    default: return;
+    default: return; // ↑, ↓, Home e End rolam a página.
   }
   e.preventDefault();
   escolherPerfil(perfis[proximo]);
@@ -389,7 +382,7 @@ document.addEventListener("DOMContentLoaded", () => {
 }, {once:true});
 document.addEventListener("keydown", e => {
   if ((e.target !== document.body && e.target !== document.documentElement) ||
-      avisoCelk.open || selecionado || !["ArrowRight","ArrowLeft","ArrowDown"].includes(e.key)) return;
+      avisoCelk.open || selecionado || !["ArrowRight","ArrowLeft"].includes(e.key)) return;
   navegarPerfil(e, perfilAtual());
 });
 
@@ -398,17 +391,10 @@ function focarAgravo(item) {
   item.scrollIntoView({block:"nearest", inline:"nearest"});
 }
 
-// No computador, ↑ e ↓ percorrem uma coluna e continuam na outra.
-// Em uma coluna, os dois pares de setas seguem a ordem dos cartões.
+// ← e → percorrem os agravos, sem voltar ao início. ↑ e ↓ apenas rolam a página.
 function proximoAgravo(item, tecla) {
   const ordem = Array.from(itens);
-  if (tecla === "Home") return ordem[0];
-  if (tecla === "End") return ordem[ordem.length - 1];
-  if (tecla === "ArrowUp" || tecla === "ArrowDown") {
-    ordem.sort((a, b) => a.offsetLeft - b.offsetLeft || a.offsetTop - b.offsetTop);
-  }
-  const passo = tecla === "ArrowUp" || tecla === "ArrowLeft" ? -1 : 1;
-  return ordem[(ordem.indexOf(item) + passo + ordem.length) % ordem.length];
+  return ordem[ordem.indexOf(item) + (tecla === "ArrowLeft" ? -1 : 1)] || item;
 }
 
 itens.forEach(item => {
@@ -426,7 +412,7 @@ itens.forEach(item => {
       if (!e.repeat) escolherPerfil(perfis[perfilAtual()]);
       return;
     }
-    if (!["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+    if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
     e.preventDefault();
     clearTimeout(esperaDestino);
     const proximo = proximoAgravo(item, e.key);
@@ -441,22 +427,14 @@ itens.forEach(item => {
 });
 // A definição é independente do botão que escolhe o agravo.
 const definicoes = Array.from(document.querySelectorAll(".lista .item > details > summary"));
-definicoes.forEach((titulo, indice) => {
+definicoes.forEach(titulo => {
   titulo.addEventListener("keydown", e => {
     if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.isComposing ||
-        !["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End", "Escape"].includes(e.key)) return;
+        !["ArrowLeft", "ArrowRight", "Escape"].includes(e.key)) return;
     if (e.key === "Escape" && !titulo.parentElement.open) return;
     e.preventDefault();
     clearTimeout(esperaDestino);
-    if (e.key === "ArrowRight" || e.key === "ArrowLeft" || e.key === "Escape") {
-      titulo.parentElement.open = e.key === "ArrowRight";
-      return;
-    }
-    const passo = e.key === "ArrowDown" ? 1 : -1;
-    const proximo = e.key === "Home" ? definicoes[0] : e.key === "End" ? definicoes[definicoes.length - 1] :
-      definicoes[(indice + passo + definicoes.length) % definicoes.length];
-    proximo.focus({preventScroll:true});
-    proximo.closest(".item").scrollIntoView({block:"nearest", inline:"nearest"});
+    titulo.parentElement.open = e.key === "ArrowRight";
   });
 });
 
@@ -472,23 +450,6 @@ document.addEventListener("click", e => {
 const acaoDestino = "a[href],button[data-ficha]";
 destino.addEventListener("focusin", e => {
   if (e.target.matches(acaoDestino)) clearTimeout(esperaDestino);
-});
-destino.addEventListener("keydown", e => {
-  if (!selecionado || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.isComposing) return;
-  const titulo = destino.querySelector(".titulo-destino");
-  const acao = destino.querySelector(acaoDestino);
-  if (e.key === "ArrowDown" && e.target === titulo && acao) {
-    e.preventDefault();
-    if (!e.repeat) acao.focus();
-    return;
-  }
-  if (e.key !== "ArrowUp" || (e.target !== titulo && e.target !== acao)) return;
-  e.preventDefault();
-  if (e.repeat) return;
-  if (e.target === acao) {
-    titulo.tabIndex = -1;
-    titulo.focus();
-  } else focarAgravo(selecionado);
 });
 document.addEventListener("keydown", e => {
   if (!selecionado || e.defaultPrevented || e.repeat || e.key !== "Escape" || avisoCelk.open) return;
