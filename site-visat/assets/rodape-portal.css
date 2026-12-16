@@ -1,138 +1,48 @@
-:host{display:block;width:100%;min-width:0;background:var(--visat-fundo-barras,#0A1F5C);color:#fff;font:400 16px/1.5 Roboto,Arial,sans-serif}
+/* Rodapé institucional VISAT — alinhado ao menu e à tipografia do portal. */
+:host{display:block;width:100%;min-width:0;background:#0A1F5C;color:#fff;font:400 13px/1.45 Roboto,Arial,sans-serif;text-align:start}
 *,*::before,*::after{box-sizing:border-box}
-footer{position:relative;overflow:hidden;background:var(--visat-fundo-barras,#0A1F5C)}
-.filete{display:none}
-.ponte{position:absolute;top:0;right:0;bottom:0;width:62%;height:100%;object-fit:cover;object-position:right center;opacity:.28;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%)}
-.rodape-conteudo{position:relative;width:min(100%,1200px);margin:0 auto;padding:34px clamp(16px,2.4vw,32px) 30px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.3fr) minmax(0,1fr);gap:24px clamp(24px,4vw,48px);align-items:first baseline}
-.rodape-conteudo>*{min-width:0;overflow-wrap:break-word}
-.identificacao strong{display:block;margin:0 0 8px;font:750 19px/1.3 "Montserrat VISAT",Arial,sans-serif}
-.identificacao p{margin:0;color:#d7e2ee;font-size:14px}
-.marcas-rodape{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
-.marca-pmf{display:inline-flex;align-items:center;gap:7px}
-.marca-pmf img:first-child{height:49px;width:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
-.marca-pmf img:last-child{height:32px;width:auto}
-.divisor{width:1px;height:42px;background:rgba(255,255,255,.35)}
-.marca-visat{height:38px;width:auto}
-h2{margin:0 0 12px;color:#F3B36B;font:700 13px/1.3 Roboto,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+footer{position:relative;background:#0A1F5C;color:#fff;overflow:hidden}
+.filete,.ponte{display:none!important}
+.rodape-conteudo,.base-conteudo{width:min(100%,1200px);margin:0 auto;padding-inline:clamp(16px,2.4vw,32px)}
+.rodape-conteudo{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding-block:18px 8px;align-items:start}
+.rodape-conteudo>*{min-width:0}
+.identificacao strong,.rodape-conteudo h2{display:block;margin:0 0 5px;color:#fff;font:600 14px/1.4 Roboto,Arial,sans-serif;letter-spacing:0;text-transform:none}
+.identificacao p{margin:0;color:#e2e9f4;font:400 13px/1.45 Roboto,Arial,sans-serif}
 ul{list-style:none;margin:0;padding:0}
-a{display:inline-flex;align-items:center;gap:8px;min-height:36px;max-width:100%;padding-block:4px;color:#fff;font-size:15px;text-decoration:none;overflow-wrap:anywhere}
-a svg{flex:none;opacity:.85}
-a:hover,a:focus-visible{text-decoration:underline;text-decoration-color:#98bacf;text-underline-offset:.2em}
-a:focus-visible{outline:2px solid #92cede;outline-offset:3px;border-radius:2px}
-.base{position:relative;background:transparent;border-top:0}
-.base-conteudo{width:min(100%,1200px);margin:0 auto;padding:12px clamp(16px,2.4vw,32px);display:flex;justify-content:space-between;align-items:flex-start;gap:16px;color:#d7e2ee;font-size:13px}
-.base-conteudo p{margin:2px 0 0}
-details.credito{display:flex;flex-direction:column;align-items:flex-end;max-inline-size:min(100%,34rem);color:#e0ebf4;font:400 12.5px/1.55 Roboto,Arial,sans-serif;text-align:right}
-.credito summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;align-items:flex-end}
-.credito summary>span{display:grid;place-items:center;width:20px;height:20px;border:1.5px solid currentColor;border-radius:50%;font:700 12px/1 Georgia,"Times New Roman",serif;padding-block-start:1px}
+li{margin:0;padding:0}
+a{display:inline-flex;align-items:center;gap:7px;min-height:25px;max-width:100%;color:#e2e9f4;font:400 13px/1.45 Roboto,Arial,sans-serif;text-decoration:none;overflow-wrap:anywhere}
+a svg{flex:none;opacity:.9}
+a:hover,a:focus-visible{text-decoration:underline;text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:2px solid #92cede;outline-offset:3px;border-radius:3px}
+.marcas-rodape{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 0;min-width:0}
+.marca-pmf{display:inline-flex;align-items:center;gap:6px}
+.marca-pmf img:first-child{height:36px;width:auto}
+.marca-pmf img:last-child{height:24px;width:auto}
+.marca-visat{height:31px;width:auto;max-width:100%}
+.divisor{height:34px;width:1px;background:#ffffff55;flex:none}
+.base{background:transparent}
+.base-conteudo{padding-block:0 14px;color:#dce6f3}
+.linha-base{margin:0;font:400 12px/1.45 Roboto,Arial,sans-serif}
+.credito{color:#dce6f3;font:400 12px/1.45 Roboto,Arial,sans-serif}
+.credito summary{display:block;cursor:pointer;list-style:none;width:fit-content;max-width:100%}
 .credito summary::-webkit-details-marker{display:none}
-.credito summary:focus-visible>span{outline:2px solid #92cede}
-.credito>span,.credito summary::after{display:block;margin-block-start:8px;white-space:pre-line}
+.credito summary>span{display:inline-grid;place-items:center;width:17px;height:17px;flex:none;border:1px solid currentColor;border-radius:50%;font:700 11px/1 Roboto,Arial,sans-serif;vertical-align:middle;margin-inline-end:6px}
+.rotulo-equipe{font:400 12px/1.45 Roboto,Arial,sans-serif;letter-spacing:.025em;color:inherit}
+.credito>span,.credito summary::after{display:block;margin:7px 0 0;white-space:pre-line;max-width:65rem;color:#dce6f3}
 .credito:not([open])>span{display:none}
 .credito:not([open]) summary:focus-visible::after{content:attr(data-autoria)}
-@media (hover:hover){.credito:not([open]) summary:hover::after{content:attr(data-autoria)}}
-@media (max-width:860px){.rodape-conteudo{grid-template-columns:minmax(0,1fr);gap:22px}.ponte{width:100%;height:220px;bottom:auto;opacity:.18}.base-conteudo{flex-direction:column}details.credito{align-self:flex-end}}
-@media print{:host{display:none}}
-/* (i) logo após o texto da faixa; créditos abrem abaixo, alinhados à esquerda */
-.base-conteudo{display:block}
-.linha-base{margin:0;color:#d7e2ee;font-size:13px;line-height:22px}
-details.credito{display:inline;max-inline-size:none;text-align:left}
-.credito summary{display:inline;cursor:pointer}
-.credito summary>span{display:inline-grid;vertical-align:-5px;margin-inline-start:8px}
-.credito>span,.credito summary::after{display:block;margin-block-start:8px;max-width:62rem;text-align:left;color:#e0ebf4;font-size:12.5px;line-height:1.55}
-/* (i) na mesma linha de "VISAT"; ao passar o mouse, os créditos seguem na mesma linha */
-.credito summary>span{vertical-align:middle;position:relative;top:-1px}
-.credito>span,.credito summary::after{display:inline;margin:0 0 0 8px;white-space:normal;max-width:none}
-/* segunda linha: Equipe VISAT (i) abaixo da linha da Prefeitura */
-.linha-equipe{margin-block-start:2px}
-.linha-equipe .credito summary>span{margin-inline-start:2px}
-/* (i) EQUIPE VISAT: ícone antes do rótulo; créditos seguem na mesma linha */
-.linha-equipe{margin-block-start:0}
-.linha-equipe .credito summary>span{margin-inline-start:0}
-.rotulo-equipe{display:inline;margin-inline-start:8px;font-weight:500;letter-spacing:.08em;color:#d7e2ee}
-/* (i) e EQUIPE VISAT um pouco menores */
-.linha-equipe .credito summary>span{width:17px;height:17px;font-size:10.5px;border-width:1.3px}
-.rotulo-equipe{font-size:12px;margin-inline-start:7px}
-
-/* Ponte mais clara, com sombreado e degradê, e as três colunas na mesma linha. */
-footer{background:linear-gradient(100deg,#0A1F5C,#123B7A 45%,#2A6CA3)}
-.ponte{width:64%;opacity:1;object-position:right 62%;filter:brightness(1.18) saturate(1.1);-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%)}
-footer::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgb(10 31 92/0) 30%,rgb(10 31 92/.72) 46%,rgb(10 31 92/.66) 66%,rgb(10 31 92/.08) 92%),linear-gradient(180deg,rgb(10 31 92/.22),transparent 40%,rgb(10 31 92/.35))}
-.rodape-conteudo,.base{position:relative;z-index:1}
-.rodape-conteudo{align-items:start;padding-block:26px 8px}
-.identificacao strong,.rodape-conteudo h2{display:flex;align-items:center;min-height:26px;margin:0 0 8px;line-height:1.3}
-.identificacao p,.rodape-conteudo li{display:flex;align-items:center;min-height:30px;margin:0}
-.rodape-conteudo li a{min-height:30px;padding-block:3px}
-.marcas-rodape{margin-top:8px}
-@media(max-width:860px){
-  .ponte{width:100%;height:100%;top:0;bottom:0;opacity:.75;-webkit-mask-image:linear-gradient(180deg,transparent 35%,#000);mask-image:linear-gradient(180deg,transparent 35%,#000)}
-  footer::after{background:linear-gradient(180deg,rgb(10 31 92/.5),rgb(10 31 92/.6))}
-  .rodape-conteudo li a{min-height:44px}
-}
-
-/* Camada transparente sobre a ponte: azul-marinho, o mesmo do menu, até o azul-esverdeado. */
-footer{background:linear-gradient(100deg,#0A1F5C,#00405C 60%,#006068)}
-.ponte{width:100%;object-position:center 58%;filter:brightness(1.1) saturate(.6);-webkit-mask-image:none;mask-image:none}
-footer::after{background:linear-gradient(100deg,rgb(10 31 92/.97) 8%,rgb(4 46 88/.9) 40%,rgb(0 64 88/.8) 66%,rgb(0 92 100/.5))}
-@media(max-width:860px){.ponte{opacity:1}footer::after{background:linear-gradient(170deg,rgb(10 31 92/.95),rgb(0 64 88/.85) 60%,rgb(0 92 100/.68))}}
-
-/* Rodapé discreto: mais baixo, letras e marcas menores e ponte suave ao fundo. */
-.ponte{filter:brightness(1) saturate(.45)}
-footer::after{background:linear-gradient(100deg,rgb(10 31 92/.97),rgb(6 46 84/.93) 45%,rgb(0 66 84/.82) 75%,rgb(0 80 90/.68))}
-:host footer .rodape-conteudo{padding-block:14px 2px;row-gap:8px}
-.identificacao strong,.rodape-conteudo h2{min-height:20px;margin-bottom:2px!important}
-:host footer .identificacao strong{font-size:15px;font-weight:600}
-.identificacao p{min-height:22px;font-size:13px}
-.rodape-conteudo h2{font-size:11.5px;font-weight:500;letter-spacing:.08em;color:#E9C08F}
-.rodape-conteudo li{min-height:22px}
-:host footer .rodape-conteudo li a{font-size:13px;gap:7px;color:#E4ECF3}
-:host footer .marcas-rodape{margin-top:5px;gap:10px;opacity:.92}
-.marca-pmf img:first-child{height:27px}.marca-pmf img:last-child{height:18px}.marca-visat{height:22px}.divisor{height:22px}
-:host footer .base-conteudo{padding-block:0 6px}
-.rotulo-equipe{font-size:11px;font-weight:500}
-@media(min-width:861px){:host footer .rodape-conteudo li a{min-height:22px;padding-block:1px}}
-@media(max-width:860px){footer::after{background:linear-gradient(170deg,rgb(10 31 92/.97),rgb(0 66 84/.86))}}
-
-/* Transparência em azul até o final, sem tom esverdeado. */
-footer{background:#0A1F5C}
-.ponte{filter:grayscale(1) brightness(1.15)}
-footer::after{background:linear-gradient(100deg,rgb(10 31 92/.97),rgb(12 38 104/.92) 45%,rgb(18 54 128/.8) 75%,rgb(28 76 156/.66))}
-@media(max-width:860px){footer::after{background:linear-gradient(170deg,rgb(10 31 92/.97),rgb(20 58 132/.82))}}
-
-/* Quatro blocos na mesma altura: identificação, contato, Prefeitura e marcas à direita. */
-@media(min-width:861px){
-  :host footer .rodape-conteudo{grid-template-columns:auto auto auto auto;grid-template-rows:22px 22px 22px;justify-content:space-between;align-items:center;gap:0 28px;padding-block:16px 0}
+@media(hover:hover){.credito:not([open]) summary:hover::after{content:attr(data-autoria)}}
+@media(min-width:700px) and (max-width:1149px){.rodape-conteudo{grid-template-columns:1fr 1fr;gap:16px 24px}.marcas-rodape{margin-top:10px}.rodape-conteudo>nav{grid-column:2}}
+@media(min-width:1150px){
+  .rodape-conteudo{grid-template-columns:minmax(0,1.18fr) minmax(0,1.07fr) minmax(0,.69fr) minmax(0,1.12fr);grid-template-rows:auto auto auto;column-gap:20px;row-gap:0;padding-block:18px 0}
   .identificacao{display:contents}
-  :host footer .identificacao strong{grid-area:1/1;margin:0!important}
+  .identificacao strong{grid-area:1/1;margin:0 0 5px}
   .identificacao p{grid-area:2/1}
   .rodape-conteudo>section{grid-area:1/2/4/3;align-self:start}
   .rodape-conteudo>nav{grid-area:1/3/4/4;align-self:start}
-  .identificacao strong,:host footer .rodape-conteudo h2{min-height:22px;margin:0!important}
-  :host footer .marcas-rodape{grid-area:1/4/4/5;margin:0;gap:16px;flex-wrap:nowrap;align-self:center;opacity:1}
-  .marca-pmf img:first-child{height:40px}.marca-pmf img:last-child{height:26px}.marca-visat{height:33px}.divisor{height:36px}
-  :host footer .base-conteudo{margin-top:-22px;padding-block:0 14px;min-height:22px;pointer-events:none}
-  .base-conteudo .credito{pointer-events:auto}
+  .marcas-rodape{grid-area:1/4/4/5;margin:0;align-self:start;justify-content:flex-end;gap:9px;flex-wrap:nowrap}
+  .marca-pmf img:last-child{height:22px}.marca-visat{height:28px}
+  .base-conteudo{padding-block:4px 14px}
 }
-@media(min-width:861px){
-  /* Os créditos abrem em linha própria, abaixo dos blocos. */
-  .linha-equipe .credito>span,.linha-equipe .credito summary::after{display:block;margin:6px 0 0;max-width:100%;white-space:pre-line}
-  .linha-equipe .credito:not([open])>span{display:none}
-  :host footer .identificacao strong,.identificacao p,.rodape-conteudo li a{white-space:nowrap}
-}
-@media(min-width:861px) and (max-width:1199px){
-  :host footer .rodape-conteudo{column-gap:14px}
-  :host footer .identificacao strong{font-size:13.5px}
-  .identificacao p,:host footer .rodape-conteudo li a{font-size:12px}
-  :host footer .marcas-rodape{gap:9px}
-  .marca-pmf{gap:5px}.marca-pmf img:first-child{height:28px}.marca-pmf img:last-child{height:18px}.marca-visat{height:23px}.divisor{height:25px}
-}
-@media(min-width:861px) and (max-width:950px){
-  :host footer .identificacao strong{font-size:12.5px}
-  .identificacao p,:host footer .rodape-conteudo li a{font-size:11px;gap:5px}
-  .marca-pmf img:first-child{height:24px}.marca-pmf img:last-child{height:15px}.marca-visat{height:19px}
-}
-
-/* Rodapé institucional: degradê azul uniforme, sem fotografia. */
-footer{background:linear-gradient(100deg,#0A1F5C 0%,#153C81 52%,#205E9F 100%)}
-.ponte{display:none!important}
-footer::after{content:none!important}
+@media(max-width:699px){a{min-height:36px}.rodape-conteudo{padding-block:18px 12px}.marcas-rodape{gap:10px}.base-conteudo{padding-bottom:18px}}
+@media print{:host{display:none}}
