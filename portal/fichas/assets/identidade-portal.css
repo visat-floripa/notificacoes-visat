@@ -1,4 +1,4 @@
-@layer tipografia-visat;
+@layer ajuste-visat, tipografia-visat;
 @font-face {
   font-family: "Roboto";
   src: url("fontes/Roboto-latin-400.woff2?v=20261205") format("woff2");
@@ -38,6 +38,9 @@
   --visat-margem: clamp(16px, 2.4vw, 32px);
   --portal-icone: #0079B8;
   --portal-borda: #c6d6e0;
+  --visat-botao: #E3EFF8;
+  --visat-botao-borda: #A9C8E2;
+  --visat-botao-foco: #CBE1F2;
   --portal-fonte: "Montserrat VISAT", Arial, sans-serif;
 }
 
@@ -190,8 +193,8 @@
 
 /* Escala comum, independente do tamanho raiz de cada página. */
 @layer tipografia-visat {
-  :root {--visat-h1:30px;--visat-h2:22px;--visat-h3:18px}
-  @media(max-width:640px) { :root {--visat-h1:24px;--visat-h2:20px} }
+  :root {--visat-h1:24px;--visat-h2:18px;--visat-h3:16px}
+  @media(max-width:640px) { :root {--visat-h1:22px;--visat-h2:18px} }
   :is(.replica-conteudo main, .topo, .visat-inicio main,main.ficha) h1, h1.visat-titulo-pagina {
     font:800 var(--visat-h1)/1.2 var(--portal-fonte)!important;letter-spacing:-.025em!important;
     overflow-wrap:anywhere
@@ -250,4 +253,19 @@
 /* Padrão: títulos de página em CAIXA ALTA em todas as páginas (exceto o destaque do Início) */
 @layer tipografia-visat {
   html:not(.visat-inicio) body :is(h1, #fake-titulo) { text-transform: uppercase !important; }
+}
+
+/* Botões em azul suave, com texto azul-marinho, em todo o portal e nas fichas. */
+@layer ajuste-visat {
+  html body :is(main,.visat-pesquisa,.visat-portal-search,.ficha .acoes,dialog)
+    :is(a:is([href],[role="link"]):is(.btn,.vx-botao,.pack-pdf,.canal,.channels > a,.acoes a,.acoes-visat a,.mb-referencias a,.orientacao-botao,.contato a,.linha-visat a:not([href^="mailto:"])),
+      button:is(.vx-item button,.pack-recolher,.pack-lupa-toggle,.pack-lupa-passo,.pack-ref-voltar,.pack-ref-avancar,.pack-ref-fechar,.visat-pesquisa button,.visat-portal-search button,.acoes button)):not(.btn-contorno,.btn-texto,.atalho-inicial,.cartao-visat,.consulta-cadsus,[title^="Notifica Floripa — Portaria"],:disabled) {
+    background:var(--visat-botao)!important;color:#0A1F5C!important;border:1px solid var(--visat-botao-borda)!important;box-shadow:none!important;font-weight:500!important;
+    & :is(h3,p,small,span,strong,b):not(.icone-atalho) {color:#0A1F5C!important}
+    &:is(:hover,:focus-visible) {background:var(--visat-botao-foco)!important;border-color:#0079B8!important}
+    &:focus-visible {outline:3px solid #0079B8!important;outline-offset:2px!important}
+  }
+  html body main #pack-mb button.pack-lupa-toggle[aria-pressed="true"] {
+    background:var(--visat-botao-foco)!important;border-color:#0079B8!important;box-shadow:inset 0 -3px #0079B8!important
+  }
 }

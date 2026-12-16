@@ -178,20 +178,7 @@
     style.textContent = mode === 'oficial'
       ? (menuDaFicha ? '' : '[data-visat-moldura="cabecalho"],') + '[data-visat-navegacao],.so-replica{display:none!important}'
       : '.so-oficial{display:none!important}';
-    // A moldura e o rodapé usam árvores de estilos independentes.
-    if (root.host && root.host.matches('[data-visat-moldura="rodape"]')) {
-      style.textContent += `
-        footer .rodape-conteudo {padding-block:18px 16px;row-gap:14px}
-        footer .base-conteudo {padding-block:7px}
-        footer .identificacao strong, footer nav h2 {margin-bottom:6px}
-        footer .marcas-rodape {margin-top:8px}
-        @media (min-width:861px) {
-          footer nav a {min-height:30px;padding-block:3px}
-          footer .identificacao strong {font-size:17px}
-        }
-      `;
-    }
-    if (root === document && document.documentElement.classList.contains('visat-inicio')) {
+    if (root === document && document.documentElement.classList && document.documentElement.classList.contains('visat-inicio')) {
       style.textContent += `
         @layer cartoes-visat {
           html.visat-inicio body .visat-pesquisa {
@@ -434,6 +421,8 @@
     const notifica = !!principal.querySelector('.perfis [data-perfil]');
     const opcoes = 'summary, a:is([href],[role="link"]), button';
     const horizontal = principal.hasAttribute('data-setas-horizontais');
+    // Nesta opção, as setas, Home e End apenas rolam a página.
+    const semSetas = principal.hasAttribute('data-sem-setas');
     const sequencia = opcoes + ', :is(h2,h3)[tabindex="-1"]';
     const titulos = 'details > summary, .pack-item[open] > .pack-body > .pack-faixa > .pack-recolher';
     const cartoes = titulos + ', a.atalho-inicial, a.cartao-visat, .canais a.canal, .channels > a';
@@ -625,7 +614,8 @@
     }
 
     // Quando o Sites exibe o quadro depois do carregamento, aguardar o primeiro desenho visível.
-    const inicial = notifica ? principal.querySelector('.perfis button.ativo') :
+    if (semSetas) principal.tabIndex = -1;
+    const inicial = semSetas ? principal : notifica ? principal.querySelector('.perfis button.ativo') :
       ficha ? null : opcoesIniciais()[0];
     if (inicial && !location.hash && document.activeElement === document.body) {
       const observador = new IntersectionObserver(entradas => {
@@ -651,6 +641,8 @@
         if (e.key === ' ' || e.repeat) e.preventDefault();
         return;
       }
+      if (semSetas && /^(Arrow|Home$|End$)/.test(e.key) &&
+          (principal.contains(el) || el === document.body || el === document.documentElement)) return;
       if (el.closest('dialog,.pack-lupa-area,[role="dialog"]') || document.querySelector('dialog[open]')) return;
       if (e.key === 'Escape') {
         if (ficha || notifica || e.repeat || !el.matches(opcoes)) return;

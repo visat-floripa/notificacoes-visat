@@ -1,5 +1,5 @@
-@layer cartoes-visat;
-@import url("../fichas/assets/identidade-portal.css?v=20261215-links");
+@layer ajuste-visat, cartoes-visat;
+@import url("../fichas/assets/identidade-portal.css?v=20261216-padrao");
 
 /* Padrão visual VISAT, 27/11/2026 */
 html,body{background:#FFFFFF!important;font-family:Roboto,Arial,sans-serif!important;color:#283747}body{margin:0!important;font-size:16px;line-height:1.55}.replica-conteudo{box-sizing:border-box!important;width:min(100%,76rem)!important;max-width:100%!important;margin:0 auto!important;padding:22px clamp(14px,2.35vw,32px) 26px!important;min-width:0}.replica-conteudo :is(.portal,.stage,.review,.vp-conteudo){width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.replica-conteudo main{max-width:100%!important;width:100%!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:transparent!important}.replica-conteudo main h1,main#principal h1{font:700 22px/1.3 Roboto,Arial,sans-serif!important;text-align:left!important;text-transform:uppercase!important;letter-spacing:.2px!important;color:#0A1F5C!important;margin:0 0 16px!important}.replica-conteudo main h1::after{display:none!important}.replica-conteudo main h2{font:700 18px/1.35 Roboto,Arial,sans-serif!important;color:#0A1F5C!important;text-align:left!important}.replica-conteudo main h3{font:700 16px/1.35 Roboto,Arial,sans-serif!important;color:#0A1F5C!important}.replica-conteudo main :is(p,li){font-size:16px;line-height:1.55}.replica-conteudo main>header{margin:0 0 18px!important;text-align:left!important}.replica-conteudo .hero{background:none!important;min-height:0!important;padding:0 0 16px!important;margin:0 0 18px!important;border:0!important;border-bottom:1px solid #CFE3F0!important}.replica-conteudo .hero p{color:#505B65!important}.replica-conteudo .cards{gap:14px!important}.replica-conteudo .cards a.card{background:#fff!important;border:1px solid #DADFE2!important;border-top:3px solid #0079B8!important;border-radius:10px!important;box-shadow:none!important;padding:18px!important}.replica-conteudo .cards a.card h3{margin:12px 0 6px!important}.replica-conteudo .cards a.card .icon{background:#E6F6FD!important;color:#0079B8!important}.replica-conteudo .cards a.card p{color:#505B65!important}.replica-conteudo :is(img,video){max-width:100%;height:auto}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #0079B8;outline-offset:3px}header.visat-top-logos{box-sizing:border-box!important;width:calc(min(100%,76rem) - 2 * clamp(14px,2.35vw,32px))!important;max-width:100%!important;margin:16px auto 0!important;padding:16px 24px!important;background:#fff!important;border:0!important;border-bottom:3px solid #0079B8!important;border-radius:12px 12px 0 0!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important}header.visat-top-logos img{max-width:100%;object-fit:contain}header.visat-top-logos .brand-pmf img{height:52px!important;width:auto!important}header.visat-top-logos .brand-visat img{height:62px!important;width:auto!important}@media(max-width:600px){.replica-conteudo{padding:18px 14px 20px!important}header.visat-top-logos{padding:12px 14px!important}header.visat-top-logos .brand-pmf img{height:auto!important;width:min(42vw,170px)!important}header.visat-top-logos .brand-visat img{height:auto!important;width:min(34vw,140px)!important}.replica-conteudo main h1{font-size:22px!important}}@media(prefers-reduced-motion:reduce){.replica-conteudo *{transition:none!important;scroll-behavior:auto!important}}
@@ -198,4 +198,58 @@ html[data-modo="oficial"]:has(#pack-mb) .visat-pesquisa form {
     .replica-conteudo main .linha-visat > :first-child {flex-basis:100%}
     .replica-conteudo main .linha-visat {gap:8px}
   }
+}
+
+/* Alinhamento único: faixa, textos soltos e cartões começam na mesma linha.
+   Títulos: página 24 px, seção 18 px, cartão 16 px. Texto: 15 px no computador e 16 px no celular. */
+@layer ajuste-visat {
+  html.visat-replica-nativa:not(.visat-inicio) .replica-conteudo main h1 {padding:13px 16px!important;margin:0 0 16px!important}
+  html.visat-replica-nativa:not(.visat-inicio) .replica-conteudo main > :is(p,h2),
+  html.visat-replica-nativa:not(.visat-inicio) .replica-conteudo main h1 + p,
+  .denuncias-modelo .replica-conteudo main > .vx > h2,
+  #legislacao-nrs-titulo, #legislacao-nrs-filtro:not([hidden]) {padding-inline:16px!important}
+  .replica-conteudo main :is(.conceito-titulo,details:not(.pack-item,.pack-ref-lista) > summary) {
+    font:700 16px/1.35 var(--portal-fonte)!important;letter-spacing:-.01em!important
+  }
+  .replica-conteudo main :is(.accident-groups,.groups) > details > summary {padding-inline:15px 38px!important}
+  .replica-conteudo main .conceito-card {padding:15px!important}
+  .denuncias-modelo .replica-conteudo main :is(.vx-passo,.orientacoes-intro,.guide > section,.contato > section) {padding-inline:15px!important}
+  .replica-conteudo main .secao:not(.topo) > :is(h2,p), .replica-conteudo main .equipe,
+  .replica-conteudo main > .linha-visat {padding-inline:16px!important}
+  .replica-conteudo main .sections > section,
+  .replica-conteudo main .accident-groups > details > .group-content {padding-inline:15px!important}
+  @media(min-width:641px) {
+    .replica-conteudo main :is(p,li,dd,dt,blockquote,td,th):not(:is(.atalho-inicial,.cartao-visat,summary,a,button) *) {font-size:15px!important}
+  }
+}
+
+/* Cartões: ícone, título e descrição partem da mesma linha em todas as páginas,
+   com descrição em cor de leitura escura. Início: título na margem dos cartões. */
+@layer ajuste-visat {
+  .replica-conteudo main :is(.atalho-inicial,.cartao-visat) {
+    grid-template-rows:max-content 1fr!important;align-content:start!important;align-items:start!important;
+    padding:15px!important;row-gap:4px!important
+  }
+  .replica-conteudo main .riscos-cartoes summary.cartao-visat {min-height:80px!important;padding-right:38px!important}
+  .replica-conteudo main :is(.atalho-inicial,.cartao-visat) > .icone-atalho {align-self:start!important;margin:0!important}
+  .replica-conteudo main :is(.atalho-inicial,.cartao-visat) > :is(p,small,span:nth-child(2)),
+  .replica-conteudo main .conceito-acidente p, html.visat-inicio main .apresentacao p {color:#283747!important}
+  html.visat-inicio .replica-conteudo main .apresentacao, html.visat-inicio main .apresentacao {padding-left:15px!important}
+  html.visat-inicio main .apresentacao > div {padding-left:0!important;margin-left:0!important}
+  html.visat-inicio main .apresentacao :is(h1,p) {padding-left:0!important;margin-left:0!important}
+  html.visat-inicio main .apresentacao h1 {background:none!important}
+}
+@layer ajuste-visat {
+  html.visat-inicio main .acessos-iniciais > h2 {padding-inline:16px!important}
+  .replica-conteudo main :is(.sections > section,.painel) {border-top:1px solid #dadfe2!important}
+}
+
+/* Acabamento tipográfico: maiúsculas sem aperto entre letras, pesos menos densos,
+   entrelinha de leitura e títulos sem palavra sozinha na última linha. */
+@layer ajuste-visat {
+  html.visat-replica-nativa:not(.visat-inicio) .replica-conteudo main h1 {font-weight:700!important;letter-spacing:.01em!important}
+  .replica-conteudo main :is(h1,h2,h3) {text-wrap:balance}
+  .replica-conteudo main h2 {font-weight:700!important;letter-spacing:-.005em!important}
+  .replica-conteudo main :is(h3,summary,summary > strong,.conceito-titulo,.legislacao-nrs-numero) {letter-spacing:0!important}
+  .replica-conteudo main :is(p,li,dd):not(:is(.atalho-inicial,.cartao-visat,summary,a,button) *) {line-height:1.6!important}
 }
