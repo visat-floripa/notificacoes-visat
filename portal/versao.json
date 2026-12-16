@@ -1,7 +1,7 @@
 {
   "formato": 1,
-  "versao": "c3e827b2197641f1",
-  "sha256": "c3e827b2197641f18cb051fbc9cb14638ee1b8bcba1a51167650e3734a922feb",
+  "versao": "841f62773c2675d6",
+  "sha256": "841f62773c2675d6d44b3ae9816868ce9a6bcd452cf35a36651356832f0de17a",
   "paginas": [
     "index",
     "como-notificar",
@@ -140,7 +140,7 @@
     "fichas/assets/fontes/Roboto-latin-500.woff2": "5bcc3aa180e7f26f643cd5b2621cd7c2de193d0661d913a94afd3d4881a7a34b",
     "fichas/assets/fontes/Roboto-latin-700.woff2": "b9d66d1708156f765ada51939bc24ed259dafa69eb631b36e443680fe9e15879",
     "fichas/assets/identidade-portal.css": "16c5eaa74c98ad98c4f1364fd0dfd6a57df6dc876cd05089d007cbf65e07be30",
-    "fichas/assets/rodape-portal.css": "87280ecd1a639c423188f2ffcceb745cb0c2694cc048fb079fe4f2e46031e63d",
+    "fichas/assets/rodape-portal.css": "dd20ddb99189f7e0dcc6d8839665959076fb4ac472429d3fc9c8dd084755be2c",
     "fichas/assets/tema-pmf.css": "1376deaebac5f385e741c2cc1c79827a5be6536da83dcdf321cde0a5c309d701",
     "fichas/causas-acidente-dados.js": "f2fb632af808e129acb747cd11187dea67d1bde32bbc283ded193f5e4ce4cbc8",
     "fichas/config.js": "491c4d87ae4b79c47dbd0fb7dfac3f5b840a002d258392fc8bd8008ed9c616df",
@@ -165,7 +165,7 @@
     "fichas/fontkit-1.1.1.min.js": "d8df561b9fba98e24f2e5130e40948809281bbbc55a20c412359f1a0a5eb35a6",
     "fichas/localizador-empregador.css": "3d9dc372cdda8ef0e88875ea8d6d64abad3233f18d1671ddfa4295d01e9f84ec",
     "fichas/localizador-empregador.js": "d390a104b500a806843d9642a4e2b2511fd79e8f8ce908e8b216e45208ad21f0",
-    "fichas/manifesto-replica.json": "d01cd8020a430e1bc64ad72336cce85e4248ca6523e46e3de1e79e26201f5f4f",
+    "fichas/manifesto-replica.json": "dedbc41476368584b88c898cb670410821c27147f05c1679385b174897b99109",
     "fichas/motor.js": "7bbb1024bbae61c155ce73649c8b8197f1e998b7d3de9ac9982f4a655eba6294",
     "fichas/pdf-ficha.js": "9a0e3074b8d583ab47e8fe37b2f5a2f05f400fd4daae14c1f54b0f25d972adcf",
     "fichas/pdf-lib.min.js": "c6880debd31bd1780afb1449fe1665f4cf0287d266fb9e8365011973e5009fcf",
