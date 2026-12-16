@@ -32,7 +32,7 @@ class Doc extends Node {
   constructor(url,loading){super('document',null,9);this.ownerDocument=this;this.url=url;this.readyState=loading?'loading':'complete';this.documentElement=new Node('html',this);this.head=new Node('head',this);this.body=new Node('body',this);this.appendChild(this.documentElement);this.documentElement.append(this.head,this.body);this.currentScript={src:new URL('../assets/modo-visat.js',url).href,hasAttribute(){return false;}};}
   createElement(tag){const el=new Node(tag,this);if(tag==='template')el.content=new Node('fragment',this,11);return el;}
 }
-function fixture(mode='',loading=false,base='https://tuanypereira02-tech.github.io/notificacoes-visat/portal/conteudo/acidentes.html'){
+function fixture(mode='',loading=false,base='https://visat-floripa.github.io/notificacoes-visat/portal/conteudo/acidentes.html'){
  const url=new URL(base);url.search=mode;
  const d=new Doc(url.href,loading);const observers=[];const window={location:url};
  window.self=window;
@@ -58,13 +58,13 @@ function click(f,anchor,overrides={}) {
 }
 (async()=>{
  let f=fixture();let api=f.runMode();equal(api.mode,'replica');equal(f.d.documentElement.getAttribute('data-modo'),'replica');
- equal(api.resolve('acidentes.html#pack-mb').href,'https://tuanypereira02-tech.github.io/notificacoes-visat/portal/conteudo/acidentes.html#pack-mb');
+ equal(api.resolve('acidentes.html#pack-mb').href,'https://visat-floripa.github.io/notificacoes-visat/portal/conteudo/acidentes.html#pack-mb');
  equal(api.resolve('https://other.example/acidentes.html'),null);equal(api.resolve('/unrelated/acidentes.html'),null);
  equal(api.resolve('https://sites.google.com/view/gerve/notifica%C3%A7%C3%A3o-compuls%C3%B3ria'),null);
  equal(api.resolve('https://sites.google.com/view/visat-sms-pmf/den%C3%BAncias#assuntos').href,api.url('denuncias.html','#assuntos'));
  equal(api.resolve('../../site-visat/consulta-sites.html?homologacao=1&escopo=visat#ficha').href,api.url('como-notificar.html','#ficha'));
- equal(api.resolve('https://tuanypereira02-tech.github.io/notificacoes-visat/site-visat/consulta-sites.html').href,api.url('como-notificar.html'));
- equal(api.resolve('https://tuanypereira02-tech.github.io/other/site-visat/consulta-sites.html'),null);
+ equal(api.resolve('https://visat-floripa.github.io/notificacoes-visat/site-visat/consulta-sites.html').href,api.url('como-notificar.html'));
+ equal(api.resolve('https://visat-floripa.github.io/other/site-visat/consulta-sites.html'),null);
  equal(api.resolve('#pack-mb'),null);equal(api.resolve('javascript:alert(1)'),null);equal(api.resolve('mailto:a@example.org'),null);
  equal(api.resolve('acidentes.html?tema=pep&modo=oficial#pack').href,api.url('acidentes.html')+'?tema=pep#pack');
  equal(api.url('unknown'),null);

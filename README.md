@@ -47,10 +47,10 @@ Encaminhamento das fichas identificadas: PDF final enviado ao e-mail institucion
 - notificacao.html: liberação, na regra de segurança, das consultas de CEP (ViaCEP) e CNPJ (BrasilAPI e CNPJ.ws).
 - Envio por e-mail (16/11/2026): a tela "Ficha concluída" tem 1. Enviar por e-mail e 2. Baixar ficha em PDF.
   O PDF é gerado no navegador (js/vendor/pdf-lib.min.js, licença MIT) e o envio usa o app da Web do Google Apps Script
-  "VISAT - Envio de fichas por e-mail" (conta saudetrab.sms.pmf@gmail.com), pela janela de e-mail da página (js/envio-ficha.js):
+  "VISAT - Envio de fichas por e-mail" (conta de testes saudetrab.sms.pmf@gmail.com), pela janela de e-mail da página (js/envio-ficha.js):
   destinatário fixo, assunto com agravo, unidade notificadora e CNES (sem dados do paciente), cópia e resposta para o e-mail
   informado pelo profissional. Em teste, o destino é saudetrab.sms.pmf@gmail.com com o prefixo [TESTE VISAT];
-  após a homologação, trocar para saudetrab.sms.pmf@floripa.sc.gov.br e [VISAT] (instruções no topo de js/envio-ficha.js).
+  no portal oficial, desde 15/12/2026, o destino é saudetrab.sms.pmf@floripa.sc.gov.br (site-visat/v2/config.js).
 - Busca de CEP (16/11/2026, como no rascunho VISAT): "Buscar CEP pelo endereço" abaixo do CEP de residência e do local de trabalho
   (UF, município e logradouro no ViaCEP, com filtro pelo bairro); o CEP escolhido completa o endereço.
 - Busca da empresa pelo nome (16/11/2026, como no rascunho VISAT): o nome da empresa fica antes do CNPJ; as sugestões vêm da base
