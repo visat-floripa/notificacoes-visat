@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 import subprocess
 from tempfile import TemporaryDirectory
+import time
 from urllib.parse import urljoin
 from urllib.request import Request, urlopen
 from zipfile import BadZipFile, ZipFile
@@ -70,7 +71,7 @@ def download(plano, arquivo, local):
         try:
             url = urljoin(espelho, arquivo)
             if origem_compativel(url, tamanho):
-                transferir(url, local, tamanho)
+                transferir(url, local, tamanho, esperas=())
                 return
             print(f"{arquivo}: tamanho do espelho diverge da Receita.", flush=True)
         except (OSError, ValueError, subprocess.SubprocessError, BadZipFile) as erro:
@@ -78,17 +79,32 @@ def download(plano, arquivo, local):
     transferir(urljoin(plano["receita"], arquivo), local, tamanho)
 
 
-def transferir(url, local, tamanho):
+def transferir(url, local, tamanho, esperas=(20, 60, 120)):
+    """Baixa e confere o arquivo. Se a origem oscilar, aguarda e repete com uma só conexão."""
+    for tentativa in range(len(esperas) + 1):
+        try:
+            baixar(url, local, tamanho, conexoes=8 if tentativa == 0 else 1)
+            return
+        except (OSError, ValueError, subprocess.SubprocessError, BadZipFile) as erro:
+            if tentativa == len(esperas):
+                raise
+            print(f"{local.name}: tentativa {tentativa + 1} falhou ({type(erro).__name__}). "
+                  f"Nova tentativa em {esperas[tentativa]} s, com uma conexão.", flush=True)
+            time.sleep(esperas[tentativa])
+
+
+def baixar(url, local, tamanho, conexoes):
     for caminho in (local, local.with_suffix(local.suffix + ".aria2")):
         caminho.unlink(missing_ok=True)
     print(f"Baixando {url} ({tamanho} bytes)", flush=True)
     subprocess.run([
-        "aria2c", "--max-tries=3", "--retry-wait=5", "--timeout=30", "--connect-timeout=20",
-        "--max-download-limit=0", "--lowest-speed-limit=16K", "--split=8",
-        "--max-connection-per-server=8", "--min-split-size=4M", "--summary-interval=30",
+        "aria2c", "--max-tries=3", "--retry-wait=5", "--timeout=60", "--connect-timeout=30",
+        "--max-download-limit=0", "--lowest-speed-limit=16K", f"--split={conexoes}",
+        f"--max-connection-per-server={conexoes}", "--min-split-size=4M", "--summary-interval=30",
         "--console-log-level=warn", "--file-allocation=none", "--auto-file-renaming=false",
+        "--always-resume=false",
         "--dir", str(local.parent.resolve()), "--out", local.name, url
-    ], check=True, timeout=600)
+    ], check=True, timeout=1200)
     if local.stat().st_size != tamanho:
         raise ValueError(f"Tamanho recebido não corresponde à Receita: {local.name}")
     with ZipFile(local) as zipado:

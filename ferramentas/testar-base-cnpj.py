@@ -187,7 +187,7 @@ class WebDavTest(unittest.TestCase):
                 self.assertEqual(plano["espelho"], host + "/espelho/2026-10-16/")
                 fontes_usadas = []
 
-                def transferir(url, local, tamanho):
+                def transferir(url, local, tamanho, esperas=()):
                     fontes_usadas.append(url)
                     gerador.baixar(url, local)
                     self.assertEqual(local.stat().st_size, tamanho)

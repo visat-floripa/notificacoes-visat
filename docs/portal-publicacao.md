@@ -22,10 +22,12 @@ O repositório visat-floripa/notificacoes-visat é a fonte única do portal desd
 
 | Alteração em | Atualiza sozinho | Rotina |
 | --- | --- | --- |
-| branch previa | Réplica no Posit Connect | .github/workflows/replica-connect.yml |
-| branch main | Páginas incorporadas no Google Sites e Notifica Floripa, em visat-floripa.github.io | .github/workflows/publicar-endereco.yml |
+| branch previa | Somente a réplica no Posit Connect (teste solicitado) | .github/workflows/replica-connect.yml |
+| branch main | Google Sites e Notifica Floripa, em visat-floripa.github.io, e também a réplica | .github/workflows/publicar-endereco.yml e replica-connect.yml |
 
-Toda alteração entra primeiro na previa. Após autorização, a previa é integrada à main.
+**Regra:** a réplica e o site oficial atualizam juntos. A alteração autorizada entra na main e chega aos dois.
+Quando for solicitado teste inicial, a alteração entra só na previa: a réplica muda e o site aguarda. Após a autorização, a previa é integrada à main.
+A rotina da réplica soma a main ao que estiver em teste, para que a réplica nunca fique atrás do site.
 Para publicar na hora: github.com/visat-floripa/notificacoes-visat › Actions › rotina correspondente › Run workflow.
 A rotina da réplica depende dos segredos RSCONNECT_CLIENT_ID e RSCONNECT_CLIENT_SECRET cadastrados neste repositório.
 

@@ -1,6 +1,8 @@
 # Publica a pasta portal/ na réplica do Posit Connect Cloud.
-# Fluxo: alterações vão primeiro para a branch "previa" (só a réplica muda);
-# após autorização, a previa é integrada à main (GitHub Pages → Google Sites) e a réplica acompanha.
+# Regra: a réplica e o site oficial atualizam juntos.
+#   - Mudança na "main": atualiza o Google Sites (publicar-endereco.yml) e, por esta rotina, a réplica.
+#   - Mudança só na "previa": teste solicitado; atualiza apenas a réplica e o site aguarda a autorização.
+# O pacote enviado é sempre a main somada ao que estiver em teste na previa.
 # Atualiza o item existente (mesmo endereço): 01a21622-b3d6-40e8-d434-347e3a615066.
 # Segredos necessários (GitHub › Settings › Secrets and variables › Actions):
 #   RSCONNECT_CLIENT_ID e RSCONNECT_CLIENT_SECRET
@@ -9,9 +11,12 @@ name: Réplica no Posit Connect
 
 on:
   push:
-    branches: [previa]
+    branches: [main, previa]
     paths: ['portal/**', 'site-visat/**', 'ferramentas/preparar-replica.py', 'ferramentas/cores_pmf.py', 'ferramentas/verificar-portal.py', '.github/workflows/replica-connect.yml']
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 concurrency:
   group: replica-connect
@@ -19,7 +24,7 @@ concurrency:
 
 jobs:
   publicar:
-    if: github.ref == 'refs/heads/previa'
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/previa'
     runs-on: ubuntu-latest
     env:
       SERVER: connect.posit.cloud
@@ -28,7 +33,47 @@ jobs:
       APP_TITLE: VISAT — Réplica do portal (testes)
       CONNECT_CONTENT_ID: 01a21622-b3d6-40e8-d434-347e3a615066
     steps:
+      - name: Conferir as chaves do Posit
+        env:
+          ID: ${{ secrets.RSCONNECT_CLIENT_ID }}
+          CHAVE: ${{ secrets.RSCONNECT_CLIENT_SECRET }}
+        run: |
+          if [ -z "$ID" ] || [ -z "$CHAVE" ]; then
+            echo '::error::Cadastre RSCONNECT_CLIENT_ID e RSCONNECT_CLIENT_SECRET em Settings › Secrets and variables › Actions.'
+            exit 1
+          fi
+
       - uses: actions/checkout@v4
+        with:
+          ref: previa
+          fetch-depth: 0
+
+      - name: Somar o site oficial (main) ao que está em teste (previa)
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git merge-base --is-ancestor origin/main HEAD; then
+            echo 'A previa já contém tudo o que está no site.'
+            exit 0
+          fi
+          if ! git merge --no-edit origin/main; then
+            # Conflito só em arquivos gerados: recriar. Em qualquer outro, parar para decisão humana.
+            if git diff --name-only --diff-filter=U | grep -vE '^portal/(versao\.json|fichas/)'; then
+              echo '::error::A mudança em teste na previa conflita com a main nos arquivos acima. Concilie antes de atualizar a réplica.'
+              exit 1
+            fi
+            git checkout --theirs -- $(git diff --name-only --diff-filter=U)
+            git add -A -- portal
+          fi
+          python3 ferramentas/preparar-replica.py
+          python3 ferramentas/verificar-portal.py --atualizar-versao
+          git add -A -- portal
+          if [ -f .git/MERGE_HEAD ]; then
+            git commit --no-edit
+          elif ! git diff --cached --quiet; then
+            git commit -m 'Atualiza os arquivos gerados após somar a main'
+          fi
+          git push origin HEAD:previa || echo '::warning::A réplica será atualizada, mas a branch previa não foi alinhada à main. Alinhe manualmente.'
 
       - name: Conferir fichas geradas e versão do portal
         run: |
@@ -84,3 +129,14 @@ jobs:
               launch.browser = FALSE)
             rsconnect::removeAccount(Sys.getenv("RSCONNECT_USERNAME"), Sys.getenv("SERVER"))
           '
+
+      - name: Conferir a versão no ar
+        run: |
+          esperada=$(python3 -c 'import json; print(json.load(open("portal/versao.json"))["versao"])')
+          for _ in 1 2 3 4 5 6; do
+            no_ar=$(curl -fsSL "https://${CONNECT_CONTENT_ID}.share.connect.posit.cloud/versao.json?t=$(date +%s)" \
+              | python3 -c 'import json,sys; print(json.load(sys.stdin)["versao"])' 2>/dev/null || true)
+            if [ "$no_ar" = "$esperada" ]; then echo "Réplica na versão $no_ar." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+            sleep 20
+          done
+          echo "::warning::Publicação enviada, mas a réplica ainda mostra a versão ${no_ar:-não lida} (esperada $esperada)."

@@ -57,7 +57,7 @@ jobs:
     needs: planejar
     if: needs.planejar.outputs.pronta != 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
@@ -82,7 +82,7 @@ jobs:
   complementos:
     needs: [planejar, estabelecimentos]
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
@@ -173,4 +173,4 @@ jobs:
         if: steps.atualizar.outputs.alterou == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run replica-connect.yml --ref previa
+        run: gh workflow run replica-connect.yml --ref previa || echo '::warning::Base atualizada na previa, mas a réplica não foi acionada (rotina desativada).'
