@@ -69,3 +69,9 @@ footer::after{content:"";position:absolute;inset:0;pointer-events:none;backgroun
   footer::after{background:linear-gradient(180deg,rgb(10 31 92/.5),rgb(10 31 92/.6))}
   .rodape-conteudo li a{min-height:44px}
 }
+
+/* Camada transparente sobre a ponte: azul-marinho, o mesmo do menu, até o azul-esverdeado. */
+footer{background:linear-gradient(100deg,#0A1F5C,#00405C 60%,#006068)}
+.ponte{width:100%;object-position:center 58%;filter:brightness(1.1) saturate(.6);-webkit-mask-image:none;mask-image:none}
+footer::after{background:linear-gradient(100deg,rgb(10 31 92/.97) 8%,rgb(4 46 88/.9) 40%,rgb(0 64 88/.8) 66%,rgb(0 92 100/.5))}
+@media(max-width:860px){.ponte{opacity:1}footer::after{background:linear-gradient(170deg,rgb(10 31 92/.95),rgb(0 64 88/.85) 60%,rgb(0 92 100/.68))}}
