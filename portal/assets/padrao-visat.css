@@ -633,5 +633,5 @@ html[data-modo="oficial"]:has(#pack-mb) .visat-pesquisa form {
 }
 
 @layer ajuste-visat {
-  @media(min-width:561px) and (max-width:1120px) {:is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups {grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+  @media(min-width:561px) and (max-width:1199px) {:is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups {grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 }
