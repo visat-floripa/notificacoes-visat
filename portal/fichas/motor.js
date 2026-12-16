@@ -41,7 +41,7 @@
   // No Sinan NET, a TB_CNAE fornecida exige a correspondência histórica.
   const esus = FICHA.cnae === "2.0";
   const sistema = esus ? "e-SUS Sinan" : "Sinan NET";
-  const prefixoSinan = new RegExp("^" + sistema + " (\\d{5})(?: |$)");
+  const prefixoSinan = new RegExp("(?:^| · )" + sistema + " (\\d{5})(?: |$)");
   const codigoSinan = valor => valor.match(prefixoSinan)?.[1] || "";
   const formatarSubclasse = cod => cod.replace(/^(\d{4})(\d)(\d{2})$/, "$1-$2/$3");
   const subclasseCnae = valor => valor.match(/(?:^| · )CNAE (\d{4})-(\d)\/(\d{2})(?: |$)/)?.slice(1).join("") || "";
@@ -62,7 +62,7 @@
       const unica = esus || (classe?.automatico && classe.codigos.length === 1 && codigos.length === 1);
       // 8411-6/00 (prefeituras) corresponde a dois códigos do Sinan; 75116 tem a mesma descrição. A lista continua disponível para troca.
       const preferido = !unica && sub === "8411600" && codigos.indexOf("75116");
-      const opcoes = codigos.map(c => sistema + " " + c + (unica ? "" : " – " + classes.get(c)) + " · " + principal);
+      const opcoes = codigos.map(c => principal + " · " + sistema + " " + c + (classes.get(c) ? " – " + classes.get(c) : ""));
       if (!opcoes.length) opcoes.push(principal);
       porCodigo.set(sub, { opcoes, automatica: unica ? opcoes[0] : preferido >= 0 && preferido !== false ? opcoes[preferido] : "" });
       for (const valor of opcoes) pares.push([sub, descricao, codigoSinan(valor), valor]);
@@ -599,6 +599,14 @@
     function gravarCodigo(codigo) {
       inp.dataset.codigo = codigo;
       if (alvo) alvo.value = codigo;
+      if (base === "cnae") {
+        const lab = inp.closest("label");
+        let nota = lab.querySelector(".cnae-correspondencia");
+        const correspondencia = inp.value.split(" · ").find(t => t.startsWith(sistema + " "));
+        if (!codigo || !subclasseCnae(inp.value) || !correspondencia) { nota?.remove(); return; }
+        if (!nota) { nota = el("small", {class:"cnae-correspondencia", role:"status", style:"font-size:12px;color:#526373;font-weight:400;line-height:1.35"}); lab.append(nota); }
+        nota.textContent = "Correspondência " + correspondencia;
+      }
     }
     function avisoLista(texto) {
       const lab = inp.closest("label");
