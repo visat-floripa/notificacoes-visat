@@ -13,9 +13,9 @@
   'use strict';
   if (window.VisatPortal) return;
   var entrada = new URL(window.location.href);
-  // Os dois endereços do GitHub Pages servem o mesmo portal; o segundo é o divulgado.
+  // O primeiro endereço é legado. O segundo é a origem institucional padrão.
   var HOSPEDAGENS = ['https://tuanypereira02-tech.github.io', 'https://visat-floripa.github.io'];
-  var hospedagem = HOSPEDAGENS.indexOf(entrada.origin) >= 0 ? entrada.origin : HOSPEDAGENS[0];
+  var hospedagem = HOSPEDAGENS.indexOf(entrada.origin) >= 0 ? entrada.origin : HOSPEDAGENS[1];
   if (HOSPEDAGENS.indexOf(entrada.origin) >= 0 &&
       entrada.pathname === '/notificacoes-visat/site-visat/consulta-sites.html' &&
       entrada.searchParams.get('escopo') === 'visat') {
