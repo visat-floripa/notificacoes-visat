@@ -316,3 +316,6 @@
 @layer ajuste-visat {:is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body h1.visat-titulo-pagina {font-weight:800!important}}
 
 @layer ajuste-visat {:is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .item details p {text-align:justify!important;text-align-last:start!important}}
+
+/* Títulos dos blocos e do índice: o mesmo fundo dos botões do portal. */
+html body :is(.bloco > h2,.indice-titulo):not(#z#z) {background:linear-gradient(100deg,#1F3A78,#17507A 60%,#146A78)!important;color:#fff!important}
