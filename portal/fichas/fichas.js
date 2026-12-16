@@ -195,7 +195,7 @@
   ]};
 
   // ---------- Doenças relacionadas ao trabalho ----------
-  F.lerdort = { titulo: "LER/DORT", cid: "Z57.9", blocos: [gerais(datasDRT, cidDRT("lerdort")), ...comuns(false),
+  F.lerdort = { titulo: "LER/DORT – Lesões por Esforços Repetitivos e Distúrbios Osteomusculares Relacionados ao Trabalho", cid: "Z57.9", blocos: [gerais(datasDRT, cidDRT("lerdort")), ...comuns(false),
     { titulo: "Sinais, sintomas e diagnóstico", campos: [
       C("sintomas", "Sinais e sintomas", "marcar", { op: ["Alteração de sensibilidade", "Diminuição de força muscular", "Diminuição do movimento", "Limitação de movimentos", "Sinais flogísticos", "Dor", "Outro"], larg: 12 }),
       outro("sintomas_outro", "Descreva o outro sinal ou sintoma", "sintomas"),
