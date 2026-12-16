@@ -1141,3 +1141,13 @@ html[data-modo="oficial"]:has(#pack-mb) .visat-pesquisa form {
   :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main #legislacao-nrs-lista li:not([hidden]) > a.cartao-visat {height:100%!important;width:100%!important}
   :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .materiais-cartoes {align-items:stretch!important}
 }
+
+/* Denúncias: foto do telefone integrada ao fundo azul-gelo. */
+@layer ajuste-visat {
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z).denuncias-modelo body main .guide > section {position:relative!important;isolation:isolate;overflow:hidden!important;background:var(--fundo-visat)!important}
+  @media(min-width:850px) {
+    :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z).denuncias-modelo body main .guide > section {padding-right:clamp(260px,28%,340px)!important}
+    :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z).denuncias-modelo body main .guide > section::before {content:"";position:absolute;z-index:0;inset:0 0 0 auto;width:clamp(260px,28%,340px);background:url("fotos/inicio-denuncias.webp?v=hd2") right 55%/cover no-repeat;mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.12) 19%,rgba(0,0,0,.65) 48%,#000 83%);pointer-events:none}
+    :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z).denuncias-modelo body main .guide > section > * {position:relative;z-index:1}
+  }
+}
