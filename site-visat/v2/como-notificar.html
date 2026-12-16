@@ -100,6 +100,12 @@ html body :is(header.topo,#fake-a){border-bottom:0!important}
 html:not([data-modo="replica"]) body :is(header.topo,#fake-a){max-width:1080px!important;margin-inline:auto!important;padding-inline:24px!important;box-sizing:content-box!important}
 }
 @media (min-width:1300px){@layer tipografia-visat{html body :is(main,#fake-a) .perfis :is(button,#fake-b) strong{font-size:14.5px!important;white-space:nowrap!important;letter-spacing:-.01em!important}html body :is(main,#fake-a) .perfis :is(button,#fake-b) small{font-size:12.5px!important;white-space:nowrap!important}}}
+
+/* Perfil e agravo: realce suave ao passar o mouse e navegar por teclado. */
+@layer ajuste-visat {
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .perfis button[data-perfil]:is(:hover,:focus-visible,.ativo),
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .lista > .item:is(:hover,.sel,:has(h3 button:focus-visible),:has(summary:focus-visible)) {background:#E7F1F6!important}
+}
 </style><style id="notifica-padrao">
 /* Notifica Floripa no padrão do portal: faixas de título, perfis com foto e agravos com miniatura. */
 @layer ajuste-visat {
