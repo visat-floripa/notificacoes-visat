@@ -614,10 +614,12 @@
     }
 
     // Quando o Sites exibe o quadro depois do carregamento, aguardar o primeiro desenho visível.
-    if (semSetas) principal.tabIndex = -1;
-    const inicial = semSetas ? principal : notifica ? principal.querySelector('.perfis button.ativo') :
+    // O foco inicial fica no conteúdo, sem marcar o primeiro cartão. A primeira seta leva a ele.
+    const focoNoConteudo = semSetas || (!notifica && !ficha);
+    if (focoNoConteudo) principal.tabIndex = -1;
+    const inicial = focoNoConteudo ? principal : notifica ? principal.querySelector('.perfis button.ativo') :
       ficha ? null : opcoesIniciais()[0];
-    if (inicial && !location.hash && document.activeElement === document.body) {
+    if (inicial && window.IntersectionObserver && !window.location.hash && document.activeElement === document.body) {
       const observador = new IntersectionObserver(entradas => {
         if (!entradas.some(e => e.isIntersecting)) return;
         observador.disconnect();
@@ -686,7 +688,7 @@
         // Em Denúncias, percorra títulos e ações na ordem do texto. ↑ e ↓ apenas rolam.
         if (e.key === 'ArrowDown' || e.key === 'ArrowUp') return;
         itens = opcoesIniciais();
-      } else if (el === document.body || el === document.documentElement) {
+      } else if (el === principal || el === document.body || el === document.documentElement) {
         if (horizontal) {
           if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
         } else if (!e.key.startsWith('Arrow') || window.scrollY > 1 || location.hash) return;

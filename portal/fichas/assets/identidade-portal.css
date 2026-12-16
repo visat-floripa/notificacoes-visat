@@ -269,3 +269,30 @@
     background:var(--visat-botao-foco)!important;border-color:#0079B8!important;box-shadow:inset 0 -3px #0079B8!important
   }
 }
+
+/* Botões: azul-claro em degradê, contorno azul fino e letra azul. */
+@layer ajuste-visat {
+  :is(html,#z#z#z) body :is(main,.visat-pesquisa,.visat-portal-search,.ficha .acoes,dialog)
+    :is(a:is([href],[role="link"]):is(.btn,.btn-contorno,.btn-texto,.vx-botao,.canal,.pack-pdf,.channels > a,.acoes a,.acoes-visat a,.mb-referencias a,.contato a,.linha-visat a:not([href^="mailto:"])),
+      button:is(.vx-item button,.visat-pesquisa button,.visat-portal-search button,.acoes button,.pack-recolher,.pack-lupa-toggle,.pack-lupa-passo,.pack-ref-voltar,.pack-ref-avancar,.pack-ref-fechar)):not(.atalho-inicial,.cartao-visat,.consulta-cadsus,[title^="Notifica Floripa — Portaria"],:disabled) {
+    background:linear-gradient(180deg,#fff,#EDF5FA)!important;color:#005A8C!important;border:1px solid #93BFDA!important;
+    border-radius:9px!important;box-shadow:none!important;font-weight:700!important;gap:7px!important;
+    & :is(h3,p,small,span,strong,b) {color:#005A8C!important}
+    & svg {stroke:currentColor!important}
+    &:is(:hover,:focus-visible) {background:linear-gradient(180deg,#F3F9FC,#D8EAF5)!important;border-color:#0079B8!important;color:#004A75!important}
+    &:focus-visible {outline:3px solid #0079B8!important;outline-offset:2px!important}
+  }
+  :is(html,#z#z#z#z) body :is(.visat-pesquisa,.visat-portal-search) form button {border:1px solid #93BFDA!important;border-radius:22px!important}
+  :is(html,#z#z#z) body main #pack-mb button.pack-lupa-toggle[aria-pressed="true"] {background:linear-gradient(180deg,#D3ECFB,#AEDAF4)!important;border-color:#0079B8!important}
+  :is(html,#z#z#z) body main #pack-mb :is(.pack-lupa-toggle,.pack-pdf,.pack-recolher) {display:inline-flex!important;align-items:center!important;justify-content:center!important;padding-inline:12px!important}
+  :is(html,#z#z#z) body main #pack-mb :is(.pack-lupa-toggle,.pack-pdf,.pack-recolher)::before {
+    content:"";flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat
+  }
+  :is(html,#z#z#z) body main #pack-mb .pack-lupa-toggle {--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11a7 7 0 1 0 14 0a7 7 0 1 0-14 0M16 16l5 5'/%3E%3C/svg%3E")}
+  :is(html,#z#z#z) body main #pack-mb .pack-pdf {--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4'/%3E%3C/svg%3E")}
+  :is(html,#z#z#z) body main #pack-mb .pack-recolher {--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 15 6-6 6 6'/%3E%3C/svg%3E")}
+}
+
+@layer ajuste-visat {
+  :is(html,#z#z#z) body h1.visat-titulo-pagina {text-transform:none!important;font-size:26px!important;font-weight:700!important;letter-spacing:-.01em!important;color:#0A1F5C!important;background:linear-gradient(100deg,#EEF2F5,#F7F9FA 50%,#fff 92%)!important}
+}
