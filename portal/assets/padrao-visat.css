@@ -1122,3 +1122,32 @@ html[data-modo="oficial"]:has(#pack-mb) .visat-pesquisa form {
 
 /* Resultado da busca com o mesmo fundo dos botões. */
 @layer ajuste-visat {:is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body #visat-pesquisa-resultados a {background:var(--caixa-visat)!important;color:#fff!important}}
+
+/* ===== Padronização das caixas de conteúdo — fundo gelo e alinhamento. ===== */
+@layer ajuste-visat {
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) {--fundo-visat:radial-gradient(140% 160% at 5% 115%,#E2EFF5 0%,#EAF2F6 35%,#F2F6F8 65%,#F6F7F8 100%)}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main :is(.comunicacao-dart,section.vx.card,.riscos-cartoes > details[open],.riscos-cartoes > details[open] > .desc,.materiais-cartoes > .cartao-visat:has(> .cartao-foto),.sections > section,.equipe-contato > .equipe,.equipe-contato > .painel) {background:var(--fundo-visat)!important}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main #normas-regulamentadoras .nrs-abertura,
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main #legislacao-nrs-lista .nrs-grupo,
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main #legislacao-nrs-lista a.cartao-visat {background:var(--fundo-visat)!important}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main :is(p,li,dd):not(:is(.atalho-inicial,summary,figcaption,button,dl) *,.acoes,.acoes-visat,.acoes-abaixo,h1 + p:empty),
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main :is(.vx-etapa,.painel .apoio,.alerta-mb > span,.riscos-cartoes .desc,.materiais-cartoes > .cartao-visat > small) {text-align:left!important;text-align-last:auto!important;text-justify:auto!important;word-spacing:normal!important}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .comunicacao-dart > div {display:flex!important;flex-direction:column!important;gap:12px!important;min-width:0!important}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .comunicacao-dart > div > .acoes-visat {margin-top:auto!important}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main section.vx.card > .vx-passo {min-width:0!important;align-content:start!important}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main section.vx.card .vx-item {flex-wrap:wrap!important}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main section.vx.card .vx-item > span {white-space:normal!important}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main #legislacao-nrs-lista li:not([hidden]) {display:flex!important;min-width:0!important}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main #legislacao-nrs-lista li:not([hidden]) > a.cartao-visat {height:100%!important;width:100%!important}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .materiais-cartoes {align-items:stretch!important}
+}
+
+/* Denúncias: foto do telefone integrada ao fundo azul-gelo. */
+@layer ajuste-visat {
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z).denuncias-modelo body main .guide > section {position:relative!important;isolation:isolate;overflow:hidden!important;background:var(--fundo-visat)!important}
+  @media(min-width:850px) {
+    :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z).denuncias-modelo body main .guide > section {padding-right:clamp(260px,28%,340px)!important}
+    :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z).denuncias-modelo body main .guide > section::before {content:"";position:absolute;z-index:0;inset:0 0 0 auto;width:clamp(260px,28%,340px);background:url("fotos/inicio-denuncias.webp?v=hd2") right 55%/cover no-repeat;mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.12) 19%,rgba(0,0,0,.65) 48%,#000 83%);pointer-events:none}
+    :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z).denuncias-modelo body main .guide > section > * {position:relative;z-index:1}
+  }
+}
