@@ -84,6 +84,14 @@ p{margin:0 0 10px;max-width:80ch}
 .endereco strong{display:block;color:var(--marinho)}
 .endereco small{display:block;font-size:13px;color:var(--texto-suave)}
 @container (max-width:560px){.equipe-contato{grid-template-columns:1fr;gap:18px}}
+/* Acesso pelo celular (QR Codes) */
+.qrs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:0;padding:0;list-style:none}
+.qr{display:flex;align-items:center;gap:18px;padding:16px 18px;border:1px solid var(--borda);border-radius:12px;background:#fff}
+.qr img{display:block;flex:none;width:148px;height:148px;background:#fff}
+.qr h3{margin:0 0 6px;font-size:16px;line-height:1.35;color:var(--marinho)}
+.qr p{margin:0}
+@container (max-width:760px){.qrs{grid-template-columns:1fr}}
+@container (max-width:380px){.qr{flex-direction:column;align-items:flex-start}}
 </style>
 <link rel="stylesheet" href="../assets/pagina-visat.css"><script data-so-replica-src="../assets/moldura-visat.js"></script><script data-so-replica-src="../assets/observacoes.js?v=20261214-lista"></script><link rel="stylesheet" href="../assets/padrao-visat.css?v=9b822192a5"><script defer src="../assets/pesquisa-visat.js"></script><meta name="robots" content="noindex,nofollow"></head>
 <body><div data-visat-moldura="cabecalho"><template shadowrootmode="open"><link rel="stylesheet" href="../assets/moldura-visat.css">
@@ -119,6 +127,14 @@ p{margin:0 0 10px;max-width:80ch}
 <div class="linha-visat"><p class="apoio">Ao solicitar apoio, informe o tema, o serviço e uma forma de retorno.</p><p class="acoes-visat"><a href="https://vigilanciaflorianopolis.celk.com.br/denuncia" target="_blank" rel="noopener">Site de denúncias da PMF</a></p></div>
 </aside>
 </div>
+</section>
+<section class="secao" aria-labelledby="acesso-celular">
+<h2 id="acesso-celular">Acesso pelo celular</h2>
+<p class="apoio">Aponte a câmera do celular para o código desejado.</p>
+<ul class="qrs">
+<li class="qr"><img src="../assets/qr-portal-visat.svg" width="148" height="148" alt="QR Code da página inicial do Portal VISAT"><div><h3>Portal VISAT</h3><p class="apoio">Página inicial, com orientações, materiais e contatos.</p></div></li>
+<li class="qr"><img src="../assets/qr-notifica-floripa.svg" width="148" height="148" alt="QR Code do Notifica Floripa – Saúde do Trabalhador"><div><h3>Notifica Floripa – Saúde do Trabalhador</h3><p class="apoio">Fichas de notificação de acidentes e doenças relacionadas ao trabalho.</p></div></li>
+</ul>
 </section>
 <section class="secao" aria-labelledby="atendimento-saude">
 <h2 id="atendimento-saude">Atendimento em saúde</h2>
