@@ -131,3 +131,8 @@ footer::after{background:linear-gradient(100deg,rgb(10 31 92/.97),rgb(12 38 104/
   .identificacao p,:host footer .rodape-conteudo li a{font-size:11px;gap:5px}
   .marca-pmf img:first-child{height:24px}.marca-pmf img:last-child{height:15px}.marca-visat{height:19px}
 }
+
+/* Rodapé institucional: degradê azul uniforme, sem fotografia. */
+footer{background:linear-gradient(100deg,#0A1F5C 0%,#153C81 52%,#205E9F 100%)}
+.ponte{display:none!important}
+footer::after{content:none!important}
