@@ -312,3 +312,5 @@
 
 /* Nas fichas, o título já está em um quadro branco: sem faixa ao fundo. */
 @layer ajuste-visat {:is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body:has(#ficha) h1.visat-titulo-pagina {background:none!important}}
+
+@layer ajuste-visat {:is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body h1.visat-titulo-pagina {font-weight:800!important}}
