@@ -275,15 +275,15 @@
   :is(html,#z#z#z) body :is(main,.visat-pesquisa,.visat-portal-search,.ficha .acoes,dialog)
     :is(a:is([href],[role="link"]):is(.btn,.btn-contorno,.btn-texto,.vx-botao,.canal,.pack-pdf,.channels > a,.acoes a,.acoes-visat a,.mb-referencias a,.contato a,.linha-visat a:not([href^="mailto:"])),
       button:is(.vx-item button,.visat-pesquisa button,.visat-portal-search button,.acoes button,.pack-recolher,.pack-lupa-toggle,.pack-lupa-passo,.pack-ref-voltar,.pack-ref-avancar,.pack-ref-fechar)):not(.atalho-inicial,.cartao-visat,.consulta-cadsus,[title^="Notifica Floripa — Portaria"],:disabled) {
-    background:linear-gradient(180deg,#EAF7FF,#C3E8FB)!important;color:#004F7C!important;border:1px solid #62B9E6!important;
+    background:linear-gradient(180deg,#476CA8,#345892)!important;color:#fff!important;border:1px solid #345892!important;
     border-radius:9px!important;box-shadow:none!important;font-weight:700!important;gap:7px!important;
-    & :is(h3,p,small,span,strong,b) {color:#004F7C!important}
+    & :is(h3,p,small,span,strong,b) {color:#fff!important}
     & svg {stroke:currentColor!important}
-    &:is(:hover,:focus-visible) {background:linear-gradient(180deg,#D3EFFD,#9ED8F7)!important;border-color:#0079B8!important;color:#004A75!important}
+    &:is(:hover,:focus-visible) {background:linear-gradient(180deg,#3A5E99,#28487C)!important;border-color:#0079B8!important;color:#fff!important}
     &:focus-visible {outline:3px solid #0079B8!important;outline-offset:2px!important}
   }
-  :is(html,#z#z#z#z) body :is(.visat-pesquisa,.visat-portal-search) form button {border:1px solid #62B9E6!important;border-radius:22px!important}
-  :is(html,#z#z#z) body main #pack-mb button.pack-lupa-toggle[aria-pressed="true"] {background:linear-gradient(180deg,#D3ECFB,#AEDAF4)!important;border-color:#0079B8!important}
+  :is(html,#z#z#z#z) body :is(.visat-pesquisa,.visat-portal-search) form button {border:1px solid #345892!important;border-radius:22px!important}
+  :is(html,#z#z#z) body main #pack-mb button.pack-lupa-toggle[aria-pressed="true"] {background:linear-gradient(180deg,#28487C,#1E3A68)!important;border-color:#1E3A68!important}
   :is(html,#z#z#z) body main #pack-mb :is(.pack-lupa-toggle,.pack-pdf,.pack-recolher) {display:inline-flex!important;align-items:center!important;justify-content:center!important;padding-inline:12px!important}
   :is(html,#z#z#z) body main #pack-mb :is(.pack-lupa-toggle,.pack-pdf,.pack-recolher)::before {
     content:"";flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat
