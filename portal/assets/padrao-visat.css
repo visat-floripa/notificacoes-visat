@@ -1,5 +1,5 @@
 @layer ajuste-visat, cartoes-visat;
-@import url("../fichas/assets/identidade-portal.css?v=20261216-visual38");
+@import url("../fichas/assets/identidade-portal.css?v=20261216-visual39");
 
 /* Padrão visual VISAT, 27/11/2026 */
 html,body{background:#FFFFFF!important;font-family:Roboto,Arial,sans-serif!important;color:#283747}body{margin:0!important;font-size:16px;line-height:1.55}.replica-conteudo{box-sizing:border-box!important;width:min(100%,76rem)!important;max-width:100%!important;margin:0 auto!important;padding:22px clamp(14px,2.35vw,32px) 26px!important;min-width:0}.replica-conteudo :is(.portal,.stage,.review,.vp-conteudo){width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.replica-conteudo main{max-width:100%!important;width:100%!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:transparent!important}.replica-conteudo main h1,main#principal h1{font:700 22px/1.3 Roboto,Arial,sans-serif!important;text-align:left!important;text-transform:uppercase!important;letter-spacing:.2px!important;color:#0A1F5C!important;margin:0 0 16px!important}.replica-conteudo main h1::after{display:none!important}.replica-conteudo main h2{font:700 18px/1.35 Roboto,Arial,sans-serif!important;color:#0A1F5C!important;text-align:left!important}.replica-conteudo main h3{font:700 16px/1.35 Roboto,Arial,sans-serif!important;color:#0A1F5C!important}.replica-conteudo main :is(p,li){font-size:16px;line-height:1.55}.replica-conteudo main>header{margin:0 0 18px!important;text-align:left!important}.replica-conteudo .hero{background:none!important;min-height:0!important;padding:0 0 16px!important;margin:0 0 18px!important;border:0!important;border-bottom:1px solid #CFE3F0!important}.replica-conteudo .hero p{color:#505B65!important}.replica-conteudo .cards{gap:14px!important}.replica-conteudo .cards a.card{background:#fff!important;border:1px solid #DADFE2!important;border-top:3px solid #0079B8!important;border-radius:10px!important;box-shadow:none!important;padding:18px!important}.replica-conteudo .cards a.card h3{margin:12px 0 6px!important}.replica-conteudo .cards a.card .icon{background:#E6F6FD!important;color:#0079B8!important}.replica-conteudo .cards a.card p{color:#505B65!important}.replica-conteudo :is(img,video){max-width:100%;height:auto}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #0079B8;outline-offset:3px}header.visat-top-logos{box-sizing:border-box!important;width:calc(min(100%,76rem) - 2 * clamp(14px,2.35vw,32px))!important;max-width:100%!important;margin:16px auto 0!important;padding:16px 24px!important;background:#fff!important;border:0!important;border-bottom:3px solid #0079B8!important;border-radius:12px 12px 0 0!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important}header.visat-top-logos img{max-width:100%;object-fit:contain}header.visat-top-logos .brand-pmf img{height:52px!important;width:auto!important}header.visat-top-logos .brand-visat img{height:62px!important;width:auto!important}@media(max-width:600px){.replica-conteudo{padding:18px 14px 20px!important}header.visat-top-logos{padding:12px 14px!important}header.visat-top-logos .brand-pmf img{height:auto!important;width:min(42vw,170px)!important}header.visat-top-logos .brand-visat img{height:auto!important;width:min(34vw,140px)!important}.replica-conteudo main h1{font-size:22px!important}}@media(prefers-reduced-motion:reduce){.replica-conteudo *{transition:none!important;scroll-behavior:auto!important}}
@@ -390,25 +390,25 @@ html[data-modo="oficial"]:has(#pack-mb) .visat-pesquisa form {
 
 /* ===== Fotos por assunto, 16/12/2026. São decorativas: o texto continua na página. ===== */
 @layer ajuste-visat {
-  :is(html,#z#z#z#z#z#z#z#z).visat-inicio body main .atalho-inicial:nth-child(1) {--foto:url("fotos/inicio-notifica.webp");--pos:center 78%}
-  :is(html,#z#z#z#z#z#z#z#z).visat-inicio body main .atalho-inicial:nth-child(2) {--foto:url("fotos/inicio-denuncias.webp");--pos:center 60%}
-  :is(html,#z#z#z#z#z#z#z#z).visat-inicio body main .atalho-inicial:nth-child(3) {--foto:url("fotos/inicio-acidente.webp");--pos:center 70%}
-  :is(html,#z#z#z#z#z#z#z#z).visat-inicio body main .atalho-inicial:nth-child(4) {--foto:url("fotos/inicio-doencas.webp");--pos:center 30%}
-  :is(html,#z#z#z#z#z#z#z#z).visat-inicio body main .atalho-inicial:nth-child(5) {--foto:url("fotos/inicio-materiais.webp");--pos:center 80%}
-  :is(html,#z#z#z#z#z#z#z#z).visat-inicio body main .atalho-inicial:nth-child(6) {--foto:url("fotos/inicio-dados.webp");--pos:center 55%}
-  :is(html,#z#z#z#z#z#z#z#z) body main .riscos-cartoes > details:nth-of-type(1) {--foto:url("fotos/risco-fisico.webp");--pos:center 45%}
-  :is(html,#z#z#z#z#z#z#z#z) body main .riscos-cartoes > details:nth-of-type(2) {--foto:url("fotos/risco-quimico.webp");--pos:center 45%}
-  :is(html,#z#z#z#z#z#z#z#z) body main .riscos-cartoes > details:nth-of-type(3) {--foto:url("fotos/risco-biologico.webp");--pos:center 45%}
-  :is(html,#z#z#z#z#z#z#z#z) body main .riscos-cartoes > details:nth-of-type(4) {--foto:url("fotos/risco-acidente.webp");--pos:center 45%}
-  :is(html,#z#z#z#z#z#z#z#z) body main .riscos-cartoes > details:nth-of-type(5) {--foto:url("fotos/risco-ergonomico.webp");--pos:center 35%}
-  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(1) {--foto:url("fotos/cancer.webp?v=sol")}
-  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(2) {--foto:url("fotos/dermatose.webp")}
-  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(3) {--foto:url("fotos/voz.webp")}
-  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(4) {--foto:url("fotos/risco-quimico.webp")}
-  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(5) {--foto:url("fotos/ler-dort.webp")}
-  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(6) {--foto:url("fotos/pair.webp")}
-  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(7) {--foto:url("fotos/pneumoconiose.webp")}
-  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(8) {--foto:url("fotos/mental.webp")}
+  :is(html,#z#z#z#z#z#z#z#z).visat-inicio body main .atalho-inicial:nth-child(1) {--foto:url("fotos/inicio-notifica.webp?v=hd2");--pos:center 78%}
+  :is(html,#z#z#z#z#z#z#z#z).visat-inicio body main .atalho-inicial:nth-child(2) {--foto:url("fotos/inicio-denuncias.webp?v=hd2");--pos:center 60%}
+  :is(html,#z#z#z#z#z#z#z#z).visat-inicio body main .atalho-inicial:nth-child(3) {--foto:url("fotos/inicio-acidente.webp?v=hd2");--pos:center 70%}
+  :is(html,#z#z#z#z#z#z#z#z).visat-inicio body main .atalho-inicial:nth-child(4) {--foto:url("fotos/inicio-doencas.webp?v=hd2");--pos:center 30%}
+  :is(html,#z#z#z#z#z#z#z#z).visat-inicio body main .atalho-inicial:nth-child(5) {--foto:url("fotos/inicio-materiais.webp?v=hd2");--pos:center 80%}
+  :is(html,#z#z#z#z#z#z#z#z).visat-inicio body main .atalho-inicial:nth-child(6) {--foto:url("fotos/inicio-dados.webp?v=hd2");--pos:center 55%}
+  :is(html,#z#z#z#z#z#z#z#z) body main .riscos-cartoes > details:nth-of-type(1) {--foto:url("fotos/risco-fisico.webp?v=hd2");--pos:center 45%}
+  :is(html,#z#z#z#z#z#z#z#z) body main .riscos-cartoes > details:nth-of-type(2) {--foto:url("fotos/risco-quimico.webp?v=hd2");--pos:center 45%}
+  :is(html,#z#z#z#z#z#z#z#z) body main .riscos-cartoes > details:nth-of-type(3) {--foto:url("fotos/risco-biologico.webp?v=hd2");--pos:center 45%}
+  :is(html,#z#z#z#z#z#z#z#z) body main .riscos-cartoes > details:nth-of-type(4) {--foto:url("fotos/risco-acidente.webp?v=hd2");--pos:center 45%}
+  :is(html,#z#z#z#z#z#z#z#z) body main .riscos-cartoes > details:nth-of-type(5) {--foto:url("fotos/risco-ergonomico.webp?v=hd2");--pos:center 35%}
+  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(1) {--foto:url("fotos/cancer.webp?v=hd2")}
+  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(2) {--foto:url("fotos/dermatose.webp?v=hd2")}
+  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(3) {--foto:url("fotos/voz.webp?v=hd2")}
+  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(4) {--foto:url("fotos/risco-quimico.webp?v=hd2")}
+  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(5) {--foto:url("fotos/ler-dort.webp?v=hd2")}
+  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(6) {--foto:url("fotos/pair.webp?v=hd2")}
+  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(7) {--foto:url("fotos/pneumoconiose.webp?v=hd2")}
+  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(8) {--foto:url("fotos/mental.webp?v=hd2")}
   /* Início e Inspeções: foto inteira com faixa transparente, do azul-marinho ao azul-esverdeado. */
   :is(html,#z#z#z#z#z#z#z#z).visat-inicio body main a.atalho-inicial.atalho-inicial, :is(html,#z#z#z#z#z#z#z#z) body main .riscos-cartoes summary.cartao-visat.cartao-visat {
     display:grid!important;grid-template-columns:minmax(0,1fr) 26px!important;grid-template-rows:minmax(64px,1fr) auto auto!important;
@@ -455,8 +455,8 @@ html[data-modo="oficial"]:has(#pack-mb) .visat-pesquisa form {
 
   /* Acidente de trabalho e Denúncias: uma foto lateral, que se dissolve no branco. */
   @media(min-width:800px) {
-    :is(html,#z#z#z#z#z#z#z#z) body main .conceito-card {padding-right:270px!important;background:linear-gradient(90deg,#fff 25%,transparent) right/250px 100% no-repeat,url("fotos/acidente.webp") right 60%/250px auto no-repeat,#fff!important}
-    :is(html,#z#z#z#z#z#z#z#z).denuncias-modelo body main .guide > section {background:linear-gradient(90deg,#fff 10%,transparent 75%) right/300px 100% no-repeat,url("fotos/inicio-denuncias.webp") right 55%/300px auto no-repeat,#fff!important}
+    :is(html,#z#z#z#z#z#z#z#z) body main .conceito-card {padding-right:270px!important;background:linear-gradient(90deg,#fff 25%,transparent) right/250px 100% no-repeat,url("fotos/acidente.webp?v=hd2") right 60%/250px auto no-repeat,#fff!important}
+    :is(html,#z#z#z#z#z#z#z#z).denuncias-modelo body main .guide > section {background:linear-gradient(90deg,#fff 10%,transparent 75%) right/300px 100% no-repeat,url("fotos/inicio-denuncias.webp?v=hd2") right 55%/300px auto no-repeat,#fff!important}
   }
 }
 
@@ -659,8 +659,8 @@ html[data-modo="oficial"]:has(#pack-mb) .visat-pesquisa form {
   /* Os dois assuntos em painéis com foto; o aberto ocupa a largura toda. */
   :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .accident-groups {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:dense;gap:12px!important;border:0!important;background:none!important;overflow:visible!important}
   :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .accident-groups > details {border:0!important;border-radius:12px!important;box-shadow:none!important;min-width:0}
-  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .accident-groups > details:nth-of-type(1) {--foto:url("fotos/biologico-laboratorio.webp?v=hd");--y:70%}
-  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .accident-groups > details:nth-of-type(2) {--foto:url("fotos/inicio-notifica.webp");--y:78%}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .accident-groups > details:nth-of-type(1) {--foto:url("fotos/biologico-laboratorio.webp?v=hd2");--y:70%}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .accident-groups > details:nth-of-type(2) {--foto:url("fotos/inicio-notifica.webp?v=hd2");--y:78%}
   :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .accident-groups > details:not([open]) > summary {
     position:relative!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;height:150px!important;min-height:0!important;margin:0!important;padding:90px 38px 0 15px!important;
     border-radius:12px!important;color:#fff!important;font-size:16px!important;line-height:1.28!important;
@@ -720,9 +720,9 @@ html[data-modo="oficial"]:has(#pack-mb) .visat-pesquisa form {
 @layer ajuste-visat {
   :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main #cat-cias .vinculos {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
   :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main #cat-cias .vinculos > details.vinculo {border-radius:12px!important;background:#fff!important;min-width:0}
-  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main #cat-cias .vinculos > details.vinculo:nth-of-type(1) {--foto:url("fotos/vinculo-cat.webp")}
-  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main #cat-cias .vinculos > details.vinculo:nth-of-type(2) {--foto:url("fotos/vinculo-cias.webp")}
-  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main #cat-cias .vinculos > details.vinculo:nth-of-type(3) {--foto:url("fotos/vinculo-ceas.webp")}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main #cat-cias .vinculos > details.vinculo:nth-of-type(1) {--foto:url("fotos/vinculo-cat.webp?v=hd2")}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main #cat-cias .vinculos > details.vinculo:nth-of-type(2) {--foto:url("fotos/vinculo-cias.webp?v=hd2")}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main #cat-cias .vinculos > details.vinculo:nth-of-type(3) {--foto:url("fotos/vinculo-ceas.webp?v=hd2")}
   :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main #cat-cias .vinculos > details.vinculo > summary, :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main #cat-cias .vinculos > details.vinculo[open] > summary {position:relative!important;box-shadow:none!important;background:#fff!important}
   :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main #cat-cias .vinculos > details.vinculo:not([open]) > summary {display:block!important;box-sizing:border-box!important;height:100%!important;min-height:0!important;padding:0 36px 13px 15px!important;line-height:1.3!important}
   :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main #cat-cias .vinculos > details.vinculo:not([open]) > summary::before {content:"";display:block;height:140px;margin:0 -36px 11px -15px;background:var(--foto) center/cover no-repeat}
@@ -878,8 +878,8 @@ html[data-modo="oficial"]:has(#pack-mb) .visat-pesquisa form {
   @media(min-width:761px) {
     :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main #cat-cias .vinculos > details.vinculo[open]::before {width:min(28%,290px)!important}
     :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main #cat-cias .vinculos > details.vinculo[open] > .vinculo-corpo {padding-right:calc(min(28%,290px) + 6px)!important}
-    :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main #cat-cias .vinculos > details.vinculo[open]:nth-of-type(1)::before {background-position:0 0,33% 40%!important}
-    :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main #cat-cias .vinculos > details.vinculo[open]:nth-of-type(2)::before {background-position:0 0,30% 50%!important}
+    :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main #cat-cias .vinculos > details.vinculo[open]:nth-of-type(1)::before {background-position:0 0,38.5% 40%!important}
+    :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main #cat-cias .vinculos > details.vinculo[open]:nth-of-type(2)::before {background-position:0 0,44% 50%!important}
   }
 }
 
