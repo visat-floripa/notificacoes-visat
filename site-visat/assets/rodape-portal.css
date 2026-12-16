@@ -75,3 +75,20 @@ footer{background:linear-gradient(100deg,#0A1F5C,#00405C 60%,#006068)}
 .ponte{width:100%;object-position:center 58%;filter:brightness(1.1) saturate(.6);-webkit-mask-image:none;mask-image:none}
 footer::after{background:linear-gradient(100deg,rgb(10 31 92/.97) 8%,rgb(4 46 88/.9) 40%,rgb(0 64 88/.8) 66%,rgb(0 92 100/.5))}
 @media(max-width:860px){.ponte{opacity:1}footer::after{background:linear-gradient(170deg,rgb(10 31 92/.95),rgb(0 64 88/.85) 60%,rgb(0 92 100/.68))}}
+
+/* Rodapé discreto: mais baixo, letras e marcas menores e ponte suave ao fundo. */
+.ponte{filter:brightness(1) saturate(.45)}
+footer::after{background:linear-gradient(100deg,rgb(10 31 92/.97),rgb(6 46 84/.93) 45%,rgb(0 66 84/.82) 75%,rgb(0 80 90/.68))}
+:host footer .rodape-conteudo{padding-block:14px 2px;row-gap:8px}
+.identificacao strong,.rodape-conteudo h2{min-height:20px;margin-bottom:2px!important}
+:host footer .identificacao strong{font-size:15px;font-weight:600}
+.identificacao p{min-height:22px;font-size:13px}
+.rodape-conteudo h2{font-size:11.5px;font-weight:500;letter-spacing:.08em;color:#E9C08F}
+.rodape-conteudo li{min-height:22px}
+:host footer .rodape-conteudo li a{font-size:13px;gap:7px;color:#E4ECF3}
+:host footer .marcas-rodape{margin-top:5px;gap:10px;opacity:.92}
+.marca-pmf img:first-child{height:27px}.marca-pmf img:last-child{height:18px}.marca-visat{height:22px}.divisor{height:22px}
+:host footer .base-conteudo{padding-block:0 6px}
+.rotulo-equipe{font-size:11px;font-weight:500}
+@media(min-width:861px){:host footer .rodape-conteudo li a{min-height:22px;padding-block:1px}}
+@media(max-width:860px){footer::after{background:linear-gradient(170deg,rgb(10 31 92/.97),rgb(0 66 84/.86))}}
