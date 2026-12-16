@@ -275,14 +275,14 @@
   :is(html,#z#z#z) body :is(main,.visat-pesquisa,.visat-portal-search,.ficha .acoes,dialog)
     :is(a:is([href],[role="link"]):is(.btn,.btn-contorno,.btn-texto,.vx-botao,.canal,.pack-pdf,.channels > a,.acoes a,.acoes-visat a,.mb-referencias a,.contato a,.linha-visat a:not([href^="mailto:"])),
       button:is(.vx-item button,.visat-pesquisa button,.visat-portal-search button,.acoes button,.pack-recolher,.pack-lupa-toggle,.pack-lupa-passo,.pack-ref-voltar,.pack-ref-avancar,.pack-ref-fechar)):not(.atalho-inicial,.cartao-visat,.consulta-cadsus,[title^="Notifica Floripa — Portaria"],:disabled) {
-    background:linear-gradient(180deg,#476CA8,#345892)!important;color:#fff!important;border:1px solid #345892!important;
-    border-radius:9px!important;box-shadow:none!important;font-weight:700!important;gap:7px!important;
+    background:linear-gradient(100deg,#1F3A78,#17507A 60%,#146A78)!important;color:#fff!important;border:0 solid transparent!important;
+    border-radius:9px!important;box-shadow:none!important;font-weight:500!important;gap:7px!important;
     & :is(h3,p,small,span,strong,b) {color:#fff!important}
     & svg {stroke:currentColor!important}
-    &:is(:hover,:focus-visible) {background:linear-gradient(180deg,#3A5E99,#28487C)!important;border-color:#0079B8!important;color:#fff!important}
+    &:is(:hover,:focus-visible) {background:linear-gradient(100deg,#142C66,#0D4068 60%,#0B5866)!important;border-color:#0079B8!important;color:#fff!important}
     &:focus-visible {outline:3px solid #0079B8!important;outline-offset:2px!important}
   }
-  :is(html,#z#z#z#z) body :is(.visat-pesquisa,.visat-portal-search) form button {border:1px solid #345892!important;border-radius:22px!important}
+  :is(html,#z#z#z#z) body :is(.visat-pesquisa,.visat-portal-search) form button {border:0 solid transparent!important;border-radius:22px!important}
   :is(html,#z#z#z) body main #pack-mb button.pack-lupa-toggle[aria-pressed="true"] {background:linear-gradient(180deg,#28487C,#1E3A68)!important;border-color:#1E3A68!important}
   :is(html,#z#z#z) body main #pack-mb :is(.pack-lupa-toggle,.pack-pdf,.pack-recolher) {display:inline-flex!important;align-items:center!important;justify-content:center!important;padding-inline:12px!important}
   :is(html,#z#z#z) body main #pack-mb :is(.pack-lupa-toggle,.pack-pdf,.pack-recolher)::before {
@@ -295,4 +295,15 @@
 
 @layer ajuste-visat {
   :is(html,#z#z#z) body h1.visat-titulo-pagina {text-transform:none!important;font-size:26px!important;font-weight:700!important;letter-spacing:-.01em!important;color:#0A1F5C!important;background:linear-gradient(100deg,#EEF2F5,#F7F9FA 50%,#fff 92%)!important}
+}
+
+/* Botões mais leves: letra média e caixa baixa no computador; 44 px no celular para o toque. */
+@layer ajuste-visat {
+  @media(min-width:641px) {
+    :is(html,#z#z#z#z#z#z) body :is(main,.ficha .acoes,dialog) :is(a:is([href],[role="link"]):is(.btn,.btn-contorno,.btn-texto,.vx-botao,.canal,.pack-pdf,.channels > a,.acoes a,.acoes-visat a,.mb-referencias a,.contato a,.linha-visat a:not([href^="mailto:"])),
+      button:is(.vx-item button,.acoes button,.pack-recolher,.pack-lupa-toggle,.pack-lupa-passo,.pack-ref-voltar,.pack-ref-avancar,.pack-ref-fechar)):not(.atalho-inicial,.cartao-visat,.consulta-cadsus,[title^="Notifica Floripa — Portaria"]) {
+      min-height:34px!important;padding-block:5px!important;border-radius:7px!important
+    }
+    :is(html,#z#z#z#z#z#z) body main #pack-mb button.pack-lupa-passo {min-width:34px!important;padding-inline:8px!important}
+  }
 }
