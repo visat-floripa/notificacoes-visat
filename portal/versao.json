@@ -1,7 +1,7 @@
 {
   "formato": 1,
-  "versao": "0d6f690a4509fd4f",
-  "sha256": "0d6f690a4509fd4feded963c1a7881118d2cfdfd28a2a0b3a6a65c7116b49b04",
+  "versao": "9d136b1dfb5c5c43",
+  "sha256": "9d136b1dfb5c5c43ef66d850e2932f6213e43791e97c6d677e8287e1606a1526",
   "paginas": [
     "index",
     "como-notificar",
@@ -116,7 +116,7 @@
     "assets/pack/p70.svg.gz": "0c08a70f6d92fd43330b59ef747c125d051c1c5589abd2291c793add8fedb8f6",
     "assets/pack/p71.svg.gz": "59f48e5dc4a8b243f95cb68eebb34179d70a4b978055412722dfd8b09d697478",
     "assets/pack/p97.svg.gz": "5aadb1ba0c0ef97296f0c40d9e1ab983643745be9346216556b1d128b6c738ac",
-    "assets/padrao-visat.css": "b2e280296a844ce6f0f93939ab848f0b004c0a23317376dbb9a021fc2381b218",
+    "assets/padrao-visat.css": "f72c70393e35bc20654638e1baaac1eb3c13544513803d52cbc8ad274bedc663",
     "assets/pagina-visat.css": "91f23c25d9e225b324a87daa63dc17c7fee5c4b03d239ebf55814c20eddbaa4b",
     "assets/pesquisa-visat.js": "29dbb4219b783c48099902e2ca28017de0d5699fbdc20ff14aab5f2833256270",
     "assets/ponte.png": "b294955ad264c2bb69ad117e8377d141be6670ce2437502a77030610c112de1e",
@@ -133,7 +133,7 @@
     "conteudo/conheca.html": "db3049d21dd6773c840a5521b4eb7981918fe048997f16478f1479c441588a54",
     "conteudo/contatos.html": "78b1077bb2bae8589d513b2228f1a78dc94494c60eed28327f46d41570666c50",
     "conteudo/dados.html": "a29c1f8021842f80b3ed4c60d093e428313e836f6bbc288c971bfca130fde3af",
-    "conteudo/denuncias.html": "8f6d4d9ea743d26fbc939dabc476f743a04cc0893a7a05884238dab4ea259f22",
+    "conteudo/denuncias.html": "0c2729cf14845a1c855bdb49a0411313477ebe8ede354d1c745fe4601e9d4fac",
     "conteudo/doencas.html": "b4a171d325d80673e2f63a60b62c0bb9dbe1668db73f99c78ea09a0832a2b440",
     "conteudo/index.html": "299b696e86168da16f98c6d1fd8b257dbea4da4cf2be58b34f0992c5e4fe242d",
     "conteudo/inspecoes.html": "b337d02c261d1b4906461b10db7b1e8f350e908706abb5ad05ff48a511df40f7",
