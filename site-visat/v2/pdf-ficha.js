@@ -259,7 +259,16 @@
     return linhas;
   }
 
+  // Se a última página ficar só com sobras, usa entrelinhas menores, sem reduzir a letra nem retirar campos.
   async function gerar(secoesFicha, tipo, cid) {
+    const padrao = await montar(secoesFicha, tipo, cid, false);
+    if (padrao.paginas > 1) {
+      const compacto = await montar(secoesFicha, tipo, cid, true);
+      if (compacto.paginas < padrao.paginas) return compacto.bytes;
+    }
+    return padrao.bytes;
+  }
+  async function montar(secoesFicha, tipo, cid, compacto) {
     const { PDFDocument, StandardFonts, rgb, pushGraphicsState, popGraphicsState, translate, drawObject } = window.PDFLib;
     const pdf = await PDFDocument.create({updateMetadata:false});
     pdf.registerFontkit(window.fontkit);
@@ -274,7 +283,7 @@
     const folha = largura - 2*margem, coluna = (folha-vao)/2;
     const azul = rgb(21/255,47/255,70/255), tinta = rgb(.145,.204,.247), cinza = rgb(.25,.33,.41);
     const fundo = rgb(.918,.941,.953), laranja = rgb(.70,.36,.14), branco = rgb(1,1,1);
-    const espaco = 4.3, passoRotulo = 11.8, passoValor = 12, limiteRodape = 47;
+    const espaco = compacto ? 2.8 : 4.3, passoRotulo = compacto ? 11 : 11.8, passoValor = compacto ? 11.2 : 12, limiteRodape = 47;
     const data = new Date().toLocaleString('pt-BR');
     const nomesAgravo = {
       'LER/DORT':'Lesões por esforços repetitivos (LER) e distúrbios osteomusculares relacionados ao trabalho (DORT)',
@@ -466,7 +475,7 @@
       texto(data ? 'Data de impressão: '+data : '',margem,24,8.1,normal,cinza);
       direita((i+1)+' / '+paginas.length,24,8.1,normal,cinza);
     });
-    return pdf.save();
+    return { bytes: await pdf.save(), paginas: paginas.length };
   }
 
   window.VisatPdfFicha = Object.freeze({ gerar, formato: 'visat-protocolo-v1' });

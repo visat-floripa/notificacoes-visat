@@ -60,9 +60,11 @@
       const classe = corr?.subclasses?.[sub];
       const codigos = codigosSinan(sub, corr?.subclasses).filter(c => esus || classes.has(c));
       const unica = esus || (classe?.automatico && classe.codigos.length === 1 && codigos.length === 1);
+      // 8411-6/00 (prefeituras) corresponde a dois códigos do Sinan; 75116 tem a mesma descrição. A lista continua disponível para troca.
+      const preferido = !unica && sub === "8411600" && codigos.indexOf("75116");
       const opcoes = codigos.map(c => sistema + " " + c + (unica ? "" : " – " + classes.get(c)) + " · " + principal);
       if (!opcoes.length) opcoes.push(principal);
-      porCodigo.set(sub, { opcoes, automatica: unica ? opcoes[0] : "" });
+      porCodigo.set(sub, { opcoes, automatica: unica ? opcoes[0] : preferido >= 0 && preferido !== false ? opcoes[preferido] : "" });
       for (const valor of opcoes) pares.push([sub, descricao, codigoSinan(valor), valor]);
       if (esus) {
         const id = sub.slice(0, 5);

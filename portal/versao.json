@@ -1,7 +1,7 @@
 {
   "formato": 1,
-  "versao": "2696a5a74cf4c2a8",
-  "sha256": "2696a5a74cf4c2a8d051382fd06fdb8ca40cf9917120e4be71e60ea481098c52",
+  "versao": "ab613ea0e9634349",
+  "sha256": "ab613ea0e96343493152ad07f7e9d5ae2d23802861cafadcb9c2a315bb24a1a2",
   "paginas": [
     "index",
     "como-notificar",
@@ -134,9 +134,9 @@
     "fichas/fontkit-1.1.1.min.js": "d8df561b9fba98e24f2e5130e40948809281bbbc55a20c412359f1a0a5eb35a6",
     "fichas/localizador-empregador.css": "3d9dc372cdda8ef0e88875ea8d6d64abad3233f18d1671ddfa4295d01e9f84ec",
     "fichas/localizador-empregador.js": "d390a104b500a806843d9642a4e2b2511fd79e8f8ce908e8b216e45208ad21f0",
-    "fichas/manifesto-replica.json": "302e724afc657ecb0dbab9b3402d383e23d888ea8ea92fc8e0e8c182fc585321",
-    "fichas/motor.js": "78c9a0f3b992660f18c7440449e2f189a254b906f6b51b391693fd9598184c3f",
-    "fichas/pdf-ficha.js": "6d2d6b7a38446e567c651a66a3fc426d81bc96f2144c8cd22cd7974eb93a1435",
+    "fichas/manifesto-replica.json": "159ecfc6c2774311a35fa4276aa15b6b497f01c48be99b366a8c76de5c24b254",
+    "fichas/motor.js": "7bbb1024bbae61c155ce73649c8b8197f1e998b7d3de9ac9982f4a655eba6294",
+    "fichas/pdf-ficha.js": "9a0e3074b8d583ab47e8fe37b2f5a2f05f400fd4daae14c1f54b0f25d972adcf",
     "fichas/pdf-lib.min.js": "c6880debd31bd1780afb1449fe1665f4cf0287d266fb9e8365011973e5009fcf",
     "fichas/regras.js": "18635b019d1c21952a73bc253ae43dcf9f0c9d42e5dca1697eb954ad981f68dd",
     "fichas/validacoes.js": "c8b3e59e4ae324c84c4cd257a6dcca2dfa84f68f7481e324c6fd6863da962d04",

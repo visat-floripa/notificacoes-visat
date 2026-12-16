@@ -34,8 +34,8 @@
     "site-visat/v2/fontkit-1.1.1.min.js": "d8df561b9fba98e24f2e5130e40948809281bbbc55a20c412359f1a0a5eb35a6",
     "site-visat/v2/localizador-empregador.css": "3d9dc372cdda8ef0e88875ea8d6d64abad3233f18d1671ddfa4295d01e9f84ec",
     "site-visat/v2/localizador-empregador.js": "d390a104b500a806843d9642a4e2b2511fd79e8f8ce908e8b216e45208ad21f0",
-    "site-visat/v2/motor.js": "78c9a0f3b992660f18c7440449e2f189a254b906f6b51b391693fd9598184c3f",
-    "site-visat/v2/pdf-ficha.js": "6d2d6b7a38446e567c651a66a3fc426d81bc96f2144c8cd22cd7974eb93a1435",
+    "site-visat/v2/motor.js": "7bbb1024bbae61c155ce73649c8b8197f1e998b7d3de9ac9982f4a655eba6294",
+    "site-visat/v2/pdf-ficha.js": "9a0e3074b8d583ab47e8fe37b2f5a2f05f400fd4daae14c1f54b0f25d972adcf",
     "site-visat/v2/pdf-lib.min.js": "c6880debd31bd1780afb1449fe1665f4cf0287d266fb9e8365011973e5009fcf",
     "site-visat/v2/regras.js": "18635b019d1c21952a73bc253ae43dcf9f0c9d42e5dca1697eb954ad981f68dd",
     "site-visat/v2/validacoes.js": "c8b3e59e4ae324c84c4cd257a6dcca2dfa84f68f7481e324c6fd6863da962d04"
@@ -75,8 +75,8 @@
     "fontkit-1.1.1.min.js": "d8df561b9fba98e24f2e5130e40948809281bbbc55a20c412359f1a0a5eb35a6",
     "localizador-empregador.css": "3d9dc372cdda8ef0e88875ea8d6d64abad3233f18d1671ddfa4295d01e9f84ec",
     "localizador-empregador.js": "d390a104b500a806843d9642a4e2b2511fd79e8f8ce908e8b216e45208ad21f0",
-    "motor.js": "78c9a0f3b992660f18c7440449e2f189a254b906f6b51b391693fd9598184c3f",
-    "pdf-ficha.js": "6d2d6b7a38446e567c651a66a3fc426d81bc96f2144c8cd22cd7974eb93a1435",
+    "motor.js": "7bbb1024bbae61c155ce73649c8b8197f1e998b7d3de9ac9982f4a655eba6294",
+    "pdf-ficha.js": "9a0e3074b8d583ab47e8fe37b2f5a2f05f400fd4daae14c1f54b0f25d972adcf",
     "pdf-lib.min.js": "c6880debd31bd1780afb1449fe1665f4cf0287d266fb9e8365011973e5009fcf",
     "regras.js": "18635b019d1c21952a73bc253ae43dcf9f0c9d42e5dca1697eb954ad981f68dd",
     "validacoes.js": "c8b3e59e4ae324c84c4cd257a6dcca2dfa84f68f7481e324c6fd6863da962d04"
