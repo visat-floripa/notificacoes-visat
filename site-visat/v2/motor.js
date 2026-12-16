@@ -93,6 +93,8 @@
   // ---------------- Montagem ----------------
   document.title = FICHA.titulo;
   $("#titulo-agravo").textContent = FICHA.titulo.toUpperCase();
+  // O título extenso de LER/DORT fica mais compacto, sem reduzir os demais.
+  if (chave === "lerdort") $("#titulo-agravo").style.setProperty("font-size", "22px", "important");
   $("#cid-agravo").textContent = `Notificação individual · CID-10 ${FICHA.cid}`;
 
   function rotulo(c) { return el("span", { class: "rot" }, c.rotulo); }
