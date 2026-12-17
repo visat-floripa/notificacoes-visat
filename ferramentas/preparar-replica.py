@@ -131,6 +131,8 @@ def montar(fontes: dict[str, bytes]) -> dict[str, bytes]:
     # As fotos ficam só em portal/assets; a cópia publicada usa o caminho interno do portal.
     consulta = consulta.replace("../../portal/assets/fotos/", "../assets/fotos/")
     consulta = substituir(consulta, "</main>", "</main>\n" + rodape_portal(), "consulta-sites.html (rodapé)")
+    # Atualização automática só aqui; a ficha fica de fora para não apagar dados digitados.
+    consulta = substituir(consulta, "</head>", '<script async src="../assets/atualizar-visat.js?v=1"></script>\n</head>', "consulta-sites.html (atualização)")
     saida["consulta-sites.html"] = consulta.encode()
     config = saida["config.js"].decode()
     config = substituir(config, 'dados: "../data"', 'dados: "data"', "config.js (dados)")

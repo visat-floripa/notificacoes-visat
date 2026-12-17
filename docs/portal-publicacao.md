@@ -18,6 +18,10 @@ Para o serviço de protocolos, consultar o [roteiro de migração](protocolo-mig
 
 ## Atualização automática dos endereços
 
+Ao abrir, cada página confere se há versão mais nova no servidor e se recarrega uma única vez
+(portal/assets/atualizar-visat.js). A conferência não recarrega a página já em uso e não é
+aplicada à ficha de preenchimento, para preservar os dados digitados.
+
 O repositório visat-floripa/notificacoes-visat é a fonte única do portal desde 15/12/2026. O repositório tuanypereira02-tech/notificacoes-visat foi preservado como histórico e não é mais sincronizado.
 
 | Alteração em | Atualiza sozinho | Rotina |
