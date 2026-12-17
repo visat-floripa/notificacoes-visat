@@ -201,6 +201,7 @@ html:not([data-modo="replica"]) body :is(header.topo,#fake-a){max-width:1080px!i
   :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .item details > p {font-size:14px!important;text-wrap-style:pretty!important}
   :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main :is(p.obs,#destino p) {text-wrap-style:pretty!important}
 }
+@layer ajuste-visat {:is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .lista > .item {cursor:pointer!important} :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .lista > .item > details > summary {width:fit-content!important} :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .lista > .item > details > p {cursor:auto}}
 </style></head><body>
 <header class="topo"><div><h1 class="visat-titulo-pagina">Notifica Floripa – Saúde do Trabalhador</h1></div></header>
 <main>
@@ -318,7 +319,7 @@ function selecionar(item) {
       top: Math.max(0, window.scrollY + destino.getBoundingClientRect().top - margem),
       behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
     });
-  }, 1200);
+  }, 200);
 }
 
 function escolherPerfil(botao) {
@@ -430,9 +431,10 @@ itens.forEach(item => {
     focarAgravo(proximo);
   });
   item.addEventListener("click", e => {
-    if (e.target.closest("details")) return;
+    // Um clique em qualquer ponto do cartão seleciona; repetir o clique não desfaz a escolha.
+    if (e.target.closest("summary, details > p")) return;
     botao.focus({preventScroll:true});
-    selecionar(selecionado === item ? null : item);
+    selecionar(item);
   });
 });
 // A definição é independente do botão que escolhe o agravo.
