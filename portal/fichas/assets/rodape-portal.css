@@ -46,3 +46,5 @@ a:focus-visible,summary:focus-visible{outline:2px solid #92cede;outline-offset:3
 }
 @media(max-width:699px){a{min-height:36px}.rodape-conteudo{padding-block:18px 12px}.marcas-rodape{gap:10px}.base-conteudo{padding-bottom:18px}}
 @media print{:host{display:none}}
+/* "EQUIPE VISAT" logo abaixo da secretaria, sem vão na coluna. */
+@media(min-width:1150px){.base{position:relative;margin-top:-24px;pointer-events:none}.base .credito{width:fit-content;pointer-events:auto}.base-conteudo{padding-block:0 14px}.credito>span,.credito summary::after{margin-top:18px}}
