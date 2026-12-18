@@ -49,9 +49,15 @@ a:focus-visible,summary:focus-visible{outline:2px solid #92cede;outline-offset:3
   .identificacao p{grid-area:2/1}
   .rodape-conteudo>section{grid-area:1/2/4/3;align-self:start}
   .rodape-conteudo>nav{grid-area:1/3/4/4;align-self:start}
-  .marcas-rodape{grid-area:1/4/4/5;margin:0;align-self:start;justify-content:flex-end;gap:9px;flex-wrap:nowrap}
-  .marca-pmf img:last-child{height:22px}.marca-visat{height:28px}
+  .marcas-rodape{grid-area:1/4/4/5;margin:0;align-self:center;justify-content:flex-end;gap:8px;flex-wrap:nowrap}
+  .marca-pmf img:first-child{height:40px}
+  .marcas-rodape .divisor{height:38px}
   .base-conteudo{padding-block:4px 14px}
+}
+@media(min-width:1200px){
+  .marca-pmf img:first-child{height:42px}
+  .marca-pmf img:last-child{height:25px}
+  .marca-visat{height:32px}
 }
 @media(max-width:699px){a{min-height:36px}.rodape-conteudo{padding-block:18px 12px}.marcas-rodape{gap:10px}.base-conteudo{padding-bottom:18px}}
 @media print{:host{display:none}}
