@@ -1,7 +1,7 @@
 {
   "formato": 1,
-  "versao": "12d20e312af96f12",
-  "sha256": "12d20e312af96f12e3b61debe0c6890a27654fff0ff73db9e5de71bf1913c82b",
+  "versao": "ffa5e87764c68d11",
+  "sha256": "ffa5e87764c68d115ba4ad7891324ed6c13e62a64fef021f6e9209b498877dc9",
   "paginas": [
     "index",
     "como-notificar",
@@ -33,6 +33,7 @@
     "assets/entrada-visat.js": "25bf8d1dc5e65d3bbbdae0a652ed34095dc59641d6b85ff46e0508fa44f56891",
     "assets/filtrar-nrs.js": "986dca34f83d6296238f1ead9cd04af8334b340bf48bc0d1b8cc34278f7deff0",
     "assets/fotos/acidente-agressao.webp": "3806a4bcee36b77148cdb72b4e9bfe85cdd50a42cbb477f7480379a11c347c8f",
+    "assets/fotos/acidente-moto.webp": "cb9eb84691ec918e265e7d5342ad9ceb3172f67c10f20d37f206e160e5dca791",
     "assets/fotos/acidente-onibus.webp": "9ac3755d0f262131891e74e54e5296c23d3d907b3c00cefff96defcb80f5ba77",
     "assets/fotos/acidente-queda.webp": "2c94cfb26186bef217895722a7bf74b44406a0355e543b29f47e2da20a68aee3",
     "assets/fotos/acidente-queimadura.webp": "b1ca7b94811fce6b0df135f7ecb310f7da5584799cedd11d11c8bc577cc5225a",
@@ -137,7 +138,7 @@
     "como-notificar.html": "1bfa651e085f73f26923cd97af18cffc2336f42570aec3ecaa1238bf83debbb0",
     "conheca.html": "cae1ccdc4cbfdee6641fd34f759156779fce6cd73c2b021ea588d37b02cf8e8a",
     "contatos.html": "c2d4061beeecc9c6bd27ac478eedb7bcd6155668a9bb1c2d89b48d91829b0496",
-    "conteudo/acidentes.html": "0ed6a5ad0f0ad75cb0726ec4eafe493681a90fc799e4303723220273b6e86488",
+    "conteudo/acidentes.html": "8c1d310046fae081f1d86ee115b96bf3a8004241e149e9170a71305f8fa4e8a7",
     "conteudo/como-notificar.html": "30a80b364644d73542d289b2ecb0292a2b6662e1a0077ab5c13072ac227d484e",
     "conteudo/conheca.html": "bef02e903816b8e09690522e1a4ed7f2113777f941a3e5c1a182db969e3989b7",
     "conteudo/contatos.html": "efc0ce9a6bbaef704651503cb0a385b8c3b65df8a9f54a795ad200d0175e8224",
