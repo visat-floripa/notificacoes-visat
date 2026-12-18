@@ -23,15 +23,24 @@ a:focus-visible,summary:focus-visible{outline:2px solid #92cede;outline-offset:3
 .base{background:transparent}
 .base-conteudo{padding-block:0 14px;color:#dce6f3}
 .linha-base{margin:0;font:400 12px/1.45 Roboto,Arial,sans-serif}
-.credito{color:#dce6f3;font:400 12px/1.45 Roboto,Arial,sans-serif}
-.credito summary{display:block;cursor:pointer;list-style:none;width:fit-content;max-width:100%}
+/* Os créditos ocupam duas linhas independentes. Somente a linha larga rola. */
+.credito{min-width:0;max-width:100%;color:#dce6f3;font:400 12px/1.45 Roboto,Arial,sans-serif}
+.rodape-conteudo>.credito{grid-column:1/-1}
+.credito summary{display:flex;align-items:center;gap:6px;cursor:pointer;list-style:none;width:fit-content;max-width:100%;min-width:24px;min-height:24px;pointer-events:auto}
 .credito summary::-webkit-details-marker{display:none}
-.credito summary>span{display:inline-grid;place-items:center;width:17px;height:17px;flex:none;border:1px solid currentColor;border-radius:50%;font:700 11px/1 Roboto,Arial,sans-serif;vertical-align:middle;margin-inline-end:6px}
-.rotulo-equipe{font:400 12px/1.45 Roboto,Arial,sans-serif;letter-spacing:.025em;color:inherit}
-.credito>span,.credito summary::after{display:block;margin:7px 0 0;white-space:pre-line;max-width:65rem;color:#dce6f3}
-.credito:not([open])>span{display:none}
-.credito:not([open]) summary:focus-visible::after{content:attr(data-autoria)}
-@media(hover:hover){.credito:not([open]) summary:hover::after{content:attr(data-autoria)}}
+.credito .icone-info{display:block;flex:0 0 18px;width:18px;height:18px;color:inherit}
+.credito .autoria,.credito .validacao{white-space:nowrap;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#b7c8ec #0a1f5c}
+.credito .validacao{display:block;width:100%;margin-top:5px;pointer-events:auto}
+.credito .validacao:focus-visible{outline:2px solid #92cede;outline-offset:2px}
+.credito:not([open]) .autoria{display:none}
+.credito summary:focus-visible .autoria{display:block}
+.credito:has(>summary:focus-visible)::details-content{content-visibility:visible}
+@media(hover:hover){
+  .credito summary:hover:not(:focus) .autoria{display:block}
+  .credito:has(>summary:hover:not(:focus))::details-content{content-visibility:visible}
+}
+@media(max-width:359px){.credito .autoria{font-size:clamp(11px,3.35vw,12px)}}
+@media(pointer:coarse){.credito summary{min-width:44px;min-height:44px}}
 @media(min-width:700px) and (max-width:1149px){.rodape-conteudo{grid-template-columns:1fr 1fr;gap:16px 24px}.marcas-rodape{margin-top:10px}.rodape-conteudo>nav{grid-column:2}}
 @media(min-width:1150px){
   .rodape-conteudo{grid-template-columns:minmax(0,1.18fr) minmax(0,1.07fr) minmax(0,.69fr) minmax(0,1.12fr);grid-template-rows:auto auto auto;column-gap:20px;row-gap:0;padding-block:18px 0}
@@ -46,5 +55,9 @@ a:focus-visible,summary:focus-visible{outline:2px solid #92cede;outline-offset:3
 }
 @media(max-width:699px){a{min-height:36px}.rodape-conteudo{padding-block:18px 12px}.marcas-rodape{gap:10px}.base-conteudo{padding-bottom:18px}}
 @media print{:host{display:none}}
-/* "EQUIPE VISAT" logo abaixo da secretaria, sem vão na coluna. */
-@media(min-width:1150px){.base{position:relative;margin-top:-24px;pointer-events:none}.base .credito{width:fit-content;pointer-events:auto}.base-conteudo{padding-block:0 14px}.credito>span,.credito summary::after{margin-top:18px}}
+/* A faixa do ícone compartilha a altura dos links de contato. */
+@media(min-width:1150px){
+  .base{position:relative;margin-top:-24px;pointer-events:none}
+  .base-conteudo{padding-block:0 14px}
+}
+@media(min-width:1150px) and (max-width:1199px){.credito .validacao{letter-spacing:-.14px}}
