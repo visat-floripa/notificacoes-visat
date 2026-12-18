@@ -735,7 +735,7 @@
       var creditos = [
         'Equipe VISAT',
         'Construção e validação técnica:',
-        'Flávia Soares da Cruz; Kenny Del Hoyo; Luana Camargo Vieira; Mariana Dal Ri; Milena Godinho Sabino; Patrícia Vieira Marques; Ricardo Camargo Vieira.',
+        'Flávia Soares da Cruz; Kenny Del Hoyo; Luana Camargo Vieira; Mariana Dal Ri; Milena Godinho Sabino; Patrícia Vieira Marques; Ricardo Camargo Vieira; Vanessa Amorim Milioli Bittencourt.',
         'Concepção e desenvolvimento: Tuany Flesch Pereira.',
         '',
         'Obs.: A concepção do Portal VISAT é de Tuany Flesch Pereira. Para reproduzir ou adaptar o projeto, solicite autorização prévia.'
@@ -743,7 +743,7 @@
       var details = document.createElement('details');
       details.className = 'credito';
       var summary = document.createElement('summary');
-      summary.setAttribute('aria-label', 'Créditos de desenvolvimento');
+      summary.setAttribute('aria-label', 'Créditos de validação técnica e desenvolvimento');
       summary.setAttribute('data-autoria', creditos);
       var icone = document.createElement('span');
       icone.setAttribute('aria-hidden', 'true');
