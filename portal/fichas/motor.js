@@ -92,9 +92,33 @@
 
   // ---------------- Montagem ----------------
   document.title = FICHA.titulo;
-  $("#titulo-agravo").textContent = FICHA.titulo.toUpperCase();
-  // O título extenso de LER/DORT fica mais compacto, sem reduzir os demais.
-  if (chave === "lerdort") $("#titulo-agravo").style.setProperty("font-size", "22px", "important");
+  // Só o cabeçalho visível é abreviado. Preserva o nome completo da ficha.
+  const cabecalhoAgravo = $("#titulo-agravo");
+  const titulosCompactosDoAgravo = {
+    biologico: "Exposição a material biológico", pair: "PAIR",
+    mental: "Transtornos mentais", voz: "Distúrbio de voz",
+    cancer: "Câncer ocupacional", obito: "Óbito por acidente de trabalho"
+  };
+  cabecalhoAgravo.title = FICHA.titulo;
+  cabecalhoAgravo.setAttribute("aria-label", FICHA.titulo);
+  cabecalhoAgravo.style.setProperty("white-space", "nowrap", "important");
+  cabecalhoAgravo.style.overflowX = "auto";
+  function ajustarTituloAgravo() {
+    const h = cabecalhoAgravo;
+    h.style.removeProperty("font-size");
+    h.textContent = chave === "lerdort" ? "LER/DORT" : FICHA.titulo.toUpperCase();
+    if (!h.clientWidth) return;
+    if (h.scrollWidth > h.clientWidth && titulosCompactosDoAgravo[chave] && h.clientWidth < 660) {
+      h.textContent = titulosCompactosDoAgravo[chave].toUpperCase();
+    }
+    if (h.scrollWidth > h.clientWidth) {
+      const tamanho = parseFloat(getComputedStyle(h).fontSize) * (h.clientWidth - 2) / h.scrollWidth;
+      h.style.setProperty("font-size", Math.max(14, Math.floor(tamanho)) + "px", "important");
+    }
+  }
+  ajustarTituloAgravo();
+  document.fonts.ready.then(ajustarTituloAgravo);
+  window.addEventListener("resize", ajustarTituloAgravo);
   $("#cid-agravo").textContent = `Notificação individual · CID-10 ${FICHA.cid}`;
 
   function rotulo(c) { return el("span", { class: "rot" }, c.rotulo); }
