@@ -52,7 +52,7 @@
     ['denuncias.html', 'denúncias', 'Denúncias', 'denúncia saúde trabalhador risco ambiente trabalho'],
     ['inspecoes.html', 'inspecoes', 'Inspeções', 'inspeção fiscalização risco ambiente'],
     ['legislacao.html', 'legislacao', 'Legislação', 'lei norma portaria protocolo'],
-    ['materiais.html', 'materiais-e-cursos', 'Materiais e cursos', 'material curso capacitação guia'],
+    ['materiais.html', 'materiais-e-cursos', 'Materiais e capacitações', 'material curso capacitação guia'],
     ['contatos.html', 'contatos', 'Contatos', 'contato telefone email equipe'],
     ['dados.html', 'dados-e-indicadores', 'Dados e indicadores', 'dado indicador observatório estatística'],
     ['conheca.html', 'conheça-a-visat', 'Conheça a VISAT', 'visat vigilância missão atuação']
