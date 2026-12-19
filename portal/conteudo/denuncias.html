@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="pt-BR" class="visat-replica-nativa denuncias-modelo">
-<head><script src="../assets/modo-visat.js?v=0d44984844d4"></script><script async src="../assets/atualizar-visat.js?v=1"></script>
+<head><style>@layer canais-denuncia {
+main .channels {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+main .channels a {display:flex!important;align-items:center!important;gap:15px!important;padding:0 12px 0 0!important;border:1px solid #c3cfd9!important;border-radius:12px!important;overflow:hidden;background:#fff!important;text-align:left!important;hyphens:none!important}
+main .channels a img {flex:none;width:80px!important;height:80px!important;object-fit:cover}
+main .channels a span {text-wrap:balance;line-height:1.35}
+main .channels a:is(:hover,:focus-visible) {background:#e6f3f6!important;border-color:#146a78!important}
+@media(max-width:850px){main .channels {grid-template-columns:minmax(0,1fr)!important}}
+}</style><script src="../assets/modo-visat.js?v=0d44984844d4"></script><script async src="../assets/atualizar-visat.js?v=1"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Denúncias | VISAT Florianópolis</title>
@@ -293,12 +300,12 @@ html,body{height:auto!important;min-height:100%;padding:0!important;background:v
 
     <div class="card contato">
     <section>
-      <h2 tabindex="-1">Outros canais por assunto</h2>
+      <h2 tabindex="-1">Outros canais de denúncia por assunto</h2>
       <div class="channels">
-        <a href="https://denuncia.sit.trabalho.gov.br/home" target="_blank" rel="noopener noreferrer">Irregularidades trabalhistas · MTE</a>
-        <a href="https://ipe.sit.trabalho.gov.br/" target="_blank" rel="noopener noreferrer">Trabalho análogo à escravidão · Ipê</a>
-        <a href="https://ipetrabalhoinfantil.trabalho.gov.br/#!/" target="_blank" rel="noopener noreferrer">Trabalho infantil · Ipê</a>
-        <a href="https://mpt.mp.br/pgt/servicos/servico-denuncie" target="_blank" rel="noopener noreferrer">Direitos coletivos · MPT</a>
+        <a href="https://denuncia.sit.trabalho.gov.br/home" target="_blank" rel="noopener noreferrer"><img src="../assets/fotos/canal-mte.webp" width="80" height="80" alt="" loading="lazy"><span>Irregularidades trabalhistas · MTE</span></a>
+        <a href="https://ipe.sit.trabalho.gov.br/" target="_blank" rel="noopener noreferrer"><img src="../assets/fotos/canal-ipe.webp" width="80" height="80" alt="" loading="lazy"><span>Trabalho análogo à escravidão · Ipê</span></a>
+        <a href="https://ipetrabalhoinfantil.trabalho.gov.br/#!/" target="_blank" rel="noopener noreferrer"><img src="../assets/fotos/canal-infantil.webp" width="80" height="80" alt="" loading="lazy"><span>Trabalho infantil · Ipê</span></a>
+        <a href="https://mpt.mp.br/pgt/servicos/servico-denuncie" target="_blank" rel="noopener noreferrer"><img src="../assets/fotos/canal-mpt.webp" width="80" height="80" alt="" loading="lazy"><span>Direitos coletivos · MPT</span></a>
       </div>
     </section>
 </div>
