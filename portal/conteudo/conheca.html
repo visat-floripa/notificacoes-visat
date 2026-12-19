@@ -1,7 +1,17 @@
 <!doctype html><html lang="pt-BR" class="visat-replica-nativa"><head><style>@layer leitura-visat {
-.cv-missao .cv-corpo {gap:24px!important}
 .cv-missao .cv-texto {min-width:0}
-.cv-missao img.cv-logo {box-sizing:content-box!important;width:212px!important;height:auto!important;padding:20px 22px!important;margin:0 12px 0 0!important;border-inline:1px solid #c3cfD9!important}
+.cv-missao img.cv-logo {width:212px!important;height:auto!important;max-width:100%!important;margin:0!important;padding:0!important;border:0!important;justify-self:center}
+@media(min-width:641px) {
+  .cv-missao .cv-corpo {display:grid!important;grid-template-columns:minmax(0,1fr) 320px!important;gap:18px!important;padding-right:0!important;align-items:center!important}
+}
+@media(min-width:641px) and (max-width:900px) {
+  .cv-missao .cv-corpo {grid-template-columns:minmax(0,1fr) 240px!important}
+  .cv-missao img.cv-logo {width:180px!important}
+}
+@media(max-width:640px) {
+  .cv-missao .cv-corpo {gap:14px!important}
+  .cv-missao img.cv-logo {width:180px!important}
+}
 .lnc-grade {grid-template-columns:minmax(0,44fr) minmax(0,56fr)!important;gap:16px!important}
 .lnc-bloco {min-width:0}
 .ler-linha {display:block;white-space:nowrap!important;overflow-x:auto;scrollbar-width:thin;text-align:left!important}
@@ -11,9 +21,8 @@
 .at-grade {padding-bottom:18px!important}
 @media(max-width:1110px){
 .lnc-grade {grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"imediata" "semanal" "intox"!important;grid-template-rows:auto!important}
-.cv-missao img.cv-logo {width:180px!important;padding:15px!important;margin:0!important}
 }
-@media(max-width:760px){.cv-missao img.cv-logo {max-width:80%!important}.cv-missao .cv-corpo {gap:14px!important}}
+
 }</style><style id="nossa-atuacao">@layer nossa-atuacao{.at-bloco{display:block!important;padding:0!important;border:1px solid #C3CFD9!important;border-radius:12px!important;overflow:hidden!important;background:#fff!important}
 h2.at-titulo{margin:0!important;padding:12px 18px!important;border-radius:0!important;background:linear-gradient(100deg,#1F3A78,#17507A 60%,#146A78)!important;color:#fff!important}
 .at-grade{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important;padding:18px 18px 0!important}
