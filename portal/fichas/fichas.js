@@ -46,7 +46,7 @@
     C("ibge_res", "Código IBGE", "txt", { num: true, max: 7, larg: 2, oculto: true })
   ]};
 
-  const APP = ["at", "obito", "lerdort", "mental"];
+  const APP = ["at"];
   const trabalho = () => ({ titulo: "Trabalho da pessoa notificada", campos: [
     C("ocupacao", "Ocupação (CBO)", "lista", { base: "cbo", obrig: true, larg: 6 }),
     C("situacao", "Situação mercado de trabalho", "sel", { op: ["Empregado registrado com carteira assinada", "Empregado não registrado", "Autônomo/conta própria", "Servidor público estatutário", "Servidor público celetista", "Aposentado", "Desempregado", "Trabalho temporário", "Cooperativado", "Trabalhador avulso", "Empregador", "Outros", "Ignorado"], obrig: true, larg: 6 }),
