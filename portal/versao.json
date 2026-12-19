@@ -1,7 +1,7 @@
 {
   "formato": 1,
-  "versao": "e6ddbec49ac9db99",
-  "sha256": "e6ddbec49ac9db9923f8736a4be0a6883d498b4b6d1ea19c910bd185f4ac91ae",
+  "versao": "056783bc6bb7fa46",
+  "sha256": "056783bc6bb7fa46a8f0c7ead475efc32da3f07f8b7f353b21b165f89f6dddaf",
   "paginas": [
     "index",
     "como-notificar",
@@ -124,6 +124,7 @@
     "assets/logos/pmf-texto-branco.svg": "875278c1ddde02c3148e80ed944d2a6952f52385b0cadecc6345af43d53799b0",
     "assets/logos/pmf.png": "afc90a31e6577a32bc25f1db21130b2d6a469d66a97500f2bd05afb6ca0467af",
     "assets/logos/visat-branco.svg": "8631b9f3f41d9c42aeb87afd19268c90984ccbc53fa8ff5543e73020e4a8d9e9",
+    "assets/logos/visat-missao.svg": "3a48a26254f3ccae983a93577a64e6c4a03aabe29c42d8d381e3ac9a36e88e90",
     "assets/logos/visat.png": "8ce2a73bfebbab236760b346c8330db8e03a5b45d93b260229bfc3d6671aef06",
     "assets/modo-visat.js": "0d44984844d4e5cab7ab140c1d33f39716bbce9b73f4910bb0158320e7430be8",
     "assets/moldura-visat.css": "9df40e4e674a298296b0bacaaf261f659180d6d3fb29109ea255765e3940a17c",
@@ -176,7 +177,7 @@
     "contatos.html": "c2d4061beeecc9c6bd27ac478eedb7bcd6155668a9bb1c2d89b48d91829b0496",
     "conteudo/acidentes.html": "c78425b42a1f4a25d605cbe11185544ae2e7b159efca49089220b40a2345657f",
     "conteudo/como-notificar.html": "30a80b364644d73542d289b2ecb0292a2b6662e1a0077ab5c13072ac227d484e",
-    "conteudo/conheca.html": "46d19f38692d6a521d671afd0e3b93d3c3d7fe1880eff954a067d9cd502f4b46",
+    "conteudo/conheca.html": "dc94b900da72efc01fca97052d79090756993f7b1b673e139da9b99553b00a1b",
     "conteudo/contatos.html": "c4b4c315d45dbc27263d8d42b775062d4bd361d5522e7085935e89ec5538242b",
     "conteudo/dados.html": "b1af8bfa4f1863722fcb8ea34e8b8fa2b6d01cf0d3a7adfe68a2de00f1414487",
     "conteudo/denuncias.html": "d22e7f803887867e5bb14b62ffc82c7d037dcf503a01bf1cf3be7ce2896309f2",
