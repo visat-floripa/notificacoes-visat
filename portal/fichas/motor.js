@@ -106,7 +106,8 @@
   function ajustarTituloAgravo() {
     const h = cabecalhoAgravo;
     h.style.removeProperty("font-size");
-    h.textContent = chave === "lerdort" ? "LER/DORT" : FICHA.titulo.toUpperCase();
+    if (chave === "lerdort") h.style.setProperty("text-transform", "none", "important");
+    h.textContent = chave === "lerdort" ? "LER/DORT – lesões e distúrbios osteomusculares" : FICHA.titulo.toUpperCase();
     if (!h.clientWidth) return;
     if (h.scrollWidth > h.clientWidth && titulosCompactosDoAgravo[chave] && h.clientWidth < 660) {
       h.textContent = titulosCompactosDoAgravo[chave].toUpperCase();
