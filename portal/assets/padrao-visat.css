@@ -1585,3 +1585,16 @@ html[data-modo="oficial"]:has(#pack-mb) .visat-pesquisa form {
   :is(html,#z#z#z#z#z#z#z#z).visat-inicio body main .atalho-inicial:nth-child(6) {--foto:image-set(url("fotos/inicio-dados-360.webp") 1x,url("fotos/inicio-dados.webp?v=hd2") 2x)}
  }
 }
+
+/* Suavizar o redimensionamento sem alterar os arquivos originais. */
+main img, main [class*="foto"], main .atalho-inicial, main .conceito-card, main details::before, footer img {
+  image-rendering:auto;
+}
+@supports (image-rendering:high-quality) {
+  main, main img, main [class*="foto"], main .atalho-inicial, main .conceito-card, main details::before, footer img {
+    image-rendering:high-quality;
+  }
+}
+@supports (width:round(nearest,100%,1px)) {
+  .at-foto > img, .fale-foto > img {width:round(nearest,100%,1px);height:round(nearest,100%,1px)}
+}
