@@ -214,6 +214,10 @@ label.oculto{display:none!important}
   #ficha .grade > a.consulta-cadsus[href] {
     justify-self:start; margin-top:-8px;
   }
+  /* Manter o link acessível ao passar do campo para a consulta. */
+  #ficha .grade:not(:has(input:is([name="cpf"],[name="cns"],[name="nome_mae"]):focus)) > a.consulta-cadsus[href]:not(:focus):not(:active) {
+    display:none!important;
+  }
   #ficha .orientacao-cat > a[href],
   #ficha .grade > a.consulta-cadsus[href],
   #ficha .visat-loc-pesquisa-externa :is(a[href],button):not([hidden]) {
