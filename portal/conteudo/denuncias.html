@@ -3,9 +3,20 @@
 <head><style>@layer orientacoes-denuncia {
 main section.work-guide.vx.card {display:block!important;margin:0 0 16px!important;padding:0!important;overflow:hidden!important;border:1px solid #c3cfd9!important;border-radius:12px!important}
 main .work-guide #orientacoes-trabalho {height:auto!important;min-height:42px!important;padding:8px 15px!important}
+main .work-guide .guide > section {
+  background:linear-gradient(105deg,#f4f8fb 0%,#fff 65%,#edf4f7 100%)!important;
+}
 main .work-guide .guide > section::before {
-  width:min(28%,220px)!important;background-size:auto 135%!important;background-position:right 63%!important;
-  mask-image:linear-gradient(90deg,transparent,#000 22%)!important;
+  width:min(28%,240px)!important;
+  background:url("../assets/fotos/inicio-denuncias.webp?v=hd2") right 54% / cover no-repeat!important;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 50%)!important;
+  mask-image:linear-gradient(90deg,transparent,#000 50%)!important;
+}
+main section.vx.card .vx-ajuda > .vx-linha {height:auto!important;min-height:0!important}
+main section.vx.card > .vx-bloco {height:auto!important;grid-auto-rows:auto!important;padding-bottom:16px!important}
+main section.vx.card .vx-ajuda p:not(.vx-etapa) {text-wrap:pretty!important;line-height:1.4!important}
+@media(min-width:1100px){
+  main section.vx.card:not(.work-guide) {grid-template-columns:1fr 1fr .94fr!important}
 }
 main .work-guide .guide {margin:0!important;padding:0!important}
 main .work-guide .guide > section {border:0!important;border-radius:0!important;margin:0!important;box-shadow:none!important;padding-block:10px 14px!important}
@@ -292,7 +303,7 @@ html,body{height:auto!important;min-height:100%;padding:0!important;background:v
   <div class="vx-linha"><p class="vx-etapa"><span class="vx-num">i</span><strong>Como colar</strong></p>
     <p>Ctrl+V ou, no celular, toque e segure no campo.</p></div>
   <div class="vx-linha"><p class="vx-etapa"><span class="vx-num">?</span><strong>A opção não apareceu?</strong></p>
-    <p>No campo Tipo, pressione a barra de espaço quatro vezes e selecione a opção na lista.</p></div>
+    <p>No campo Tipo, pressione a barra de espaço quatro vezes e escolha na lista.</p></div>
 </div>
 </section>
 
