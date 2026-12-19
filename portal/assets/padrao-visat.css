@@ -401,14 +401,14 @@ html[data-modo="oficial"]:has(#pack-mb) .visat-pesquisa form {
   :is(html,#z#z#z#z#z#z#z#z) body main .riscos-cartoes > details:nth-of-type(3) {--foto:url("fotos/risco-biologico.webp?v=hd2");--pos:center 45%}
   :is(html,#z#z#z#z#z#z#z#z) body main .riscos-cartoes > details:nth-of-type(4) {--foto:url("fotos/risco-acidente.webp?v=hd2");--pos:center 45%}
   :is(html,#z#z#z#z#z#z#z#z) body main .riscos-cartoes > details:nth-of-type(5) {--foto:url("fotos/risco-ergonomico.webp?v=hd2");--pos:center 35%}
-  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(1) {--foto:url("fotos/cancer.webp?v=hd2")}
-  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(2) {--foto:url("fotos/dermatose.webp?v=hd2")}
-  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(3) {--foto:url("fotos/voz.webp?v=hd2")}
-  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(4) {--foto:url("fotos/risco-quimico.webp?v=hd2")}
-  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(5) {--foto:url("fotos/ler-dort.webp?v=hd2")}
-  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(6) {--foto:url("fotos/pair.webp?v=hd2")}
-  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(7) {--foto:url("fotos/pneumoconiose.webp?v=hd2")}
-  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(8) {--foto:url("fotos/mental.webp?v=hd2")}
+  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details[data-agravo="cancer"] {--foto:url("fotos/cancer.webp?v=hd2")}
+  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details[data-agravo="dermatose"] {--foto:url("fotos/dermatose.webp?v=hd2")}
+  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details[data-agravo="voz"] {--foto:url("fotos/voz.webp?v=hd2")}
+  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details[data-agravo="intoxicacao"] {--foto:url("fotos/risco-quimico.webp?v=hd2")}
+  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details[data-agravo="ler-dort"] {--foto:url("fotos/ler-dort.webp?v=hd2")}
+  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details[data-agravo="pair"] {--foto:url("fotos/pair.webp?v=hd2")}
+  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details[data-agravo="pneumoconiose"] {--foto:url("fotos/pneumoconiose.webp?v=hd2")}
+  :is(html,#z#z#z#z#z#z#z#z) body main .groups > details[data-agravo="mental"] {--foto:url("fotos/mental.webp?v=hd2")}
   /* Início e Inspeções: foto inteira com faixa transparente, do azul-marinho ao azul-esverdeado. */
   :is(html,#z#z#z#z#z#z#z#z).visat-inicio body main a.atalho-inicial.atalho-inicial, :is(html,#z#z#z#z#z#z#z#z) body main .riscos-cartoes summary.cartao-visat.cartao-visat {
     display:grid!important;grid-template-columns:minmax(0,1fr) 26px!important;grid-template-rows:minmax(64px,1fr) auto auto!important;
@@ -513,12 +513,12 @@ html[data-modo="oficial"]:has(#pack-mb) .visat-pesquisa form {
 /* Doenças: enquadramento das fotos e item aberto em tons, do azul-marinho ao azul-claro. */
 @layer ajuste-visat {
   :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details:not([open]) > summary {background-position:left bottom,center var(--y,35%)!important}
-  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(2) {--y:88%}
-  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(3) {--y:96%}
-  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(4) {--y:92%}
-  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(6) {--y:68%}
-  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(7) {--y:62%}
-  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(5):not([open]) > summary {font-size:12.8px!important;line-height:1.2!important}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details[data-agravo="dermatose"] {--y:88%}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details[data-agravo="voz"] {--y:96%}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details[data-agravo="intoxicacao"] {--y:92%}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details[data-agravo="pair"] {--y:68%}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details[data-agravo="pneumoconiose"] {--y:62%}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details[data-agravo="ler-dort"]:not([open]) > summary {font-size:12.8px!important;line-height:1.2!important}
   :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details[open] {overflow:hidden!important;box-shadow:none!important;border:0!important;background:#EDF7FD!important}
   :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details[open] > summary {
     min-height:50px!important;padding:10px 40px 10px 16px!important;border-radius:0!important;color:#fff!important;font-size:17px!important;
@@ -547,14 +547,14 @@ html[data-modo="oficial"]:has(#pack-mb) .visat-pesquisa form {
 /* Doenças: tamanhos de título e espaços de 16 px; a ação fica em linha própria, na margem do texto. */
 @layer ajuste-visat {
   :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details {--visat-agravo-titulo:14.5px}
-  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(5) {--visat-agravo-titulo:12px}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details[data-agravo="ler-dort"] {--visat-agravo-titulo:12px}
   :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details[open] {--visat-agravo-titulo:16px}
   :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details[open] > .content {padding-block:16px!important}
   :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details > .content p {margin:0 0 10px!important}
   :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details > .content > :last-child {margin-bottom:0!important}
   :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details > .content a.btn-texto.btn-texto {display:flex!important;width:fit-content!important;min-height:40px!important;margin:12px 0 0!important;padding:8px 14px!important}
   @media(max-width:640px) {:is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details[open] > .content {padding-top:154px!important}}
-  @media(max-width:560px) {:is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(5):not([open]) {--visat-agravo-titulo:13.5px}}
+  @media(max-width:560px) {:is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details[data-agravo="ler-dort"]:not([open]) {--visat-agravo-titulo:13.5px}}
 }
 
 /* Banner do Início: sem traço na margem, com degradê sutil nos tons das fotos. */
@@ -622,12 +622,12 @@ html[data-modo="oficial"]:has(#pack-mb) .visat-pesquisa form {
 /* Doenças: cartões mais baixos, com a mesma letra em todos. */
 .groups > details[open] .nome-fechado, .groups > details:not([open]) .nome-aberto {display:none!important}
 @layer ajuste-visat {
-  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details, :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(5) {--visat-agravo-titulo:15px}
+  :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details, :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details[data-agravo="ler-dort"] {--visat-agravo-titulo:15px}
   :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details[open] {--visat-agravo-titulo:16px}
   :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details:not([open]) > summary {height:140px!important;padding:82px 32px 0 14px!important;background-size:100% 58px,cover!important;line-height:1.28!important}
   :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details:not([open]) > summary::after {bottom:24px!important;right:14px!important}
   @media(max-width:560px) {
-    :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details, :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(5):not([open]) {--visat-agravo-titulo:15.5px}
+    :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details, :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details[data-agravo="ler-dort"]:not([open]) {--visat-agravo-titulo:15.5px}
     :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details:not([open]) > summary {height:128px!important;padding-top:70px!important}
   }
 }
@@ -643,7 +643,7 @@ html[data-modo="oficial"]:has(#pack-mb) .visat-pesquisa form {
   @media(max-width:640px) {:is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main h1 {font-size:22px!important} :is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z).visat-inicio body main .apresentacao h1 {font-size:23px!important}}
 }
 
-@layer ajuste-visat {:is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details:nth-of-type(1) {--y:70%}}
+@layer ajuste-visat {:is(html,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z) body main .groups > details[data-agravo="cancer"] {--y:70%}}
 
 /* ===== Acidente de trabalho: fotos por situação, painéis e quadros CAT, CIAS e CEAS. ===== */
 @layer ajuste-visat {
