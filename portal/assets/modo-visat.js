@@ -745,11 +745,21 @@
       summary.append(autoria);
       var validacao = document.createElement('div');
       validacao.className = 'validacao';
-      validacao.textContent = 'Validação técnica: Flávia Soares da Cruz; Kenny Del Hoyo; Luana Camargo Vieira; Mariana Dal Ri; Milena Godinho Sabino; Patrícia Vieira Marques; Ricardo Camargo Vieira; Vanessa Amorim Milioli Bittencourt.';
+      validacao.textContent = 'Validação técnica: ';
       var aviso = document.createElement('div');
       aviso.textContent = 'Obs.: A concepção do Portal VISAT é de Tuany Flesch Pereira. Para reproduzir ou adaptar o projeto, solicite autorização prévia.';
       details.append(summary, validacao, aviso);
       credit.replaceWith(details);
+    }
+    var rodape = footer && (footer.shadowRoot || footer);
+    var linha = rodape && rodape.querySelector('.credito .validacao');
+    if (linha) {
+      var equipe = document.createElement('a');
+      equipe.href = pageURL('contatos', '#equipe');
+      equipe.textContent = 'Equipe VISAT';
+      equipe.style.cssText = 'color:inherit;text-decoration:underline;text-underline-offset:2px;display:inline;font:inherit';
+      linha.replaceChildren('Validação técnica: ', equipe);
+      refresh(equipe);
     }
     if (!routesOnly) iniciarTeclado();
     resolveReady(window.VisatPortal);
